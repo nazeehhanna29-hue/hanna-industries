@@ -204,7 +204,7 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
           <button class="mi" id="mchat"></button>
           <button class="mi" id="mai" data-i="ai"></button>
           <button class="mi" id="mpol" data-i="polL"></button>
-          <button class="mi" id="madm" hidden>Admin panel</button>
+          <button class="mi" id="madm">Admin panel</button>
           <button class="mi" id="mview" hidden></button>
           <button class="mi" id="mout" data-i="out" hidden></button>
         </div>
@@ -379,7 +379,7 @@ function renderProducts(){
 }
 function refreshMenu(){
   $('#who').textContent=S.email?t('signedAs')+S.email:(S.owner?t('seller'):'');
-  $('#mout').hidden=!S.email;$('#madm').hidden=!S.edit;$('#mview').hidden=!S.owner;$('#mview').textContent=t(S.asBuyer?'asS':'asB');
+  $('#mout').hidden=!S.email;$('#mview').hidden=!S.owner;$('#mview').textContent=t(S.asBuyer?'asS':'asB');
   $('#mchat').textContent=t(isSeller()?'inbox':'chat');
 }
 function setLang(l,save){
@@ -571,12 +571,12 @@ $('#cgo').onclick=async()=>{
 
 /* admin area, opened with #admin */
 const isAdm=()=>location.hash==='#admin';
-const ADM={s:'6fc016fe2817af900565ab20d62351b6',h:'aa1c8d47330ab821910848ddae86900a12927151b168f7376a58fc6bc7a577f7'};
+const ADM={s:'a1b2c3d4e5f60718293a4b5c6d7e8f90',h:'2e72f1fa8657f49bcbe2c2c40ef308a8e793e5d198a3ebdf82a100450f4915f0'};
 const sh=n=>'₪'+Number(n).toLocaleString('en');
 S.cat=[];S.edit=false;
 let adm=null;try{adm=JSON.parse(sessionStorage.getItem('hadm')||'null')}catch(e){}
 let ed=null,edl='en',fails=0,lockUntil=0,delArm='';
-const canW=()=>!!(S.db&&S.edit);
+const canW=()=>!!(S.db&&(adm||S.edit));
 const meta=()=>({by:adm.email,ph:adm.phone,at:Date.now()});
 const amsg=m=>{$('#amsg').textContent=m};
 function loadCatalog(){
@@ -589,17 +589,17 @@ function loadCatalog(){
   },()=>{});
 }
 async function put(id,f,full){
-  if(!canW()){amsg('Only Editors of this page can save changes.');return false}
+  if(!canW()){amsg('Sign in with the access code to save changes.');return false}
   try{const ref=S.db.doc('catalog/'+id);if(full)await ref.set({...f,upd:meta()});else await ref.update({...f,upd:meta()});amsg('Saved.');return true}
-  catch(e){amsg('Could not save. '+(e&&e.code==='invalid_argument'?'You need Editor access.':'Try again.'));return false}
+  catch(e){amsg('Could not save. '+(e&&e.code==='invalid_argument'?'You need database write access.':'Try again.'));return false}
 }
-const LOGIN='<div class="adl"><h1 style="font-size:28px">Admin sign-in</h1><p class="u">For Hanna Industries moderators.</p><label for="ame">Email</label><input id="ame" type="email" autocomplete="email"><label for="aph">Phone number</label><input id="aph" type="tel" autocomplete="tel"><label for="acd">Access code</label><input id="acd" type="password" autocomplete="off"><p id="aer" role="alert" class="er"></p><button class="btn p lb" data-a="login">Sign in</button></div>';
+const LOGIN='<div class="adl"><h1 style="font-size:28px">Admin sign-in</h1><p class="u">For Hanna Industries moderators.</p><label for="ame">Email</label><input id="ame" type="email" autocomplete="email"><label for="aph">Phone number</label><input id="aph" type="tel" autocomplete="tel"><label for="acd">Access code</label><input id="acd" type="password" autocomplete="off"><p id="aer" role="alert" class="er"></p><button class="btn p lb" data-a="login">Sign in</button><button class="btn lb" data-a="shop" style="margin-top:8px">Back to shop</button></div>';
 function renderAdmin(){
   const box=$('#admb');if(!box||!isAdm())return;
   if(!adm){if(!$('#ame'))box.innerHTML=LOGIN;return}
   const w=canW(),dis=w?'':' disabled';
   let h=`<div class="ah"><div><h1>Products</h1><span class="u">${esc(adm.email)}, ${esc(adm.phone)}</span></div><div class="btns"><button class="btn p" data-a="new"${dis}>Add product</button><button class="btn" data-a="shop">View shop</button><button class="btn" data-a="out">Sign out</button></div></div>`;
-  if(!w)h+='<p class="warn">You can look around, but changes are saved only for Editors of this page. Ask the owner to share the page with you as an Editor, then reload.</p>';
+  if(!w)h+='<p class="warn">Database connection unavailable. Changes cannot be saved right now.</p>';
   if(!S.cat.length)h+=`<p class="u">The shop is showing the 4 starter products. Load them into the catalog to edit them.</p><button class="btn p" data-a="seed"${dis}>Load starter products</button>`;
   h+=S.cat.slice().sort((a,b)=>(a.o||0)-(b.o||0)).map(p=>`<div class="ar" data-id="${esc(p.id)}"><div class="ai"><b>${esc(p.n)}</b><span class="u">${esc((p.x.en||{}).c||'')}${p.hide?', hidden from the shop':''}${(p.parts||[]).length?', '+p.parts.length+(p.parts.length===1?' part':' parts'):''}</span><span class="u">${p.upd?'Last edit: '+esc(p.upd.by)+', '+new Date(p.upd.at).toLocaleDateString('en'):''}</span></div><label>Price (ILS)<input type="number" min="0" step="1" value="${p.p}" data-f="p"></label><label>Sale (%)<input type="number" min="0" max="95" step="1" value="${p.sale||0}" data-f="sale"></label><div class="ab"><button class="btn p" data-a="save"${dis}>Save</button><button class="btn" data-a="edit"${dis}>Edit</button><button class="btn" data-a="del"${dis}>${delArm===p.id?'Click again to delete':'Delete'}</button></div><span class="u">Customers see ${onSale(p)?sh(eff(p))+' (was '+sh(p.p)+(p.se?', until '+esc(p.se):'')+')':sh(p.p)}</span></div>`).join('');
   box.innerHTML=h;
@@ -634,7 +634,7 @@ $('#admb').onclick=async e=>{
   if(a==='del'){
     if(delArm!==p.id){delArm=p.id;renderAdmin();setTimeout(()=>{if(delArm===p.id){delArm='';renderAdmin()}},4000);return}
     delArm='';
-    if(!canW()){amsg('Only Editors of this page can delete.');return}
+    if(!canW()){amsg('Sign in with the access code to delete.');return}
     try{await S.db.doc('catalog/'+p.id).delete();amsg('Deleted.')}catch(err){amsg('Could not delete. Try again.')}
   }
 };
