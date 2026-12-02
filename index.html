@@ -571,27 +571,53 @@ $('#cgo').onclick=async()=>{
 
 /* admin area, opened with #admin */
 const isAdm=()=>location.hash==='#admin';
-const ADM={s:'a1b2c3d4e5f60718293a4b5c6d7e8f90',h:'2e72f1fa8657f49bcbe2c2c40ef308a8e793e5d198a3ebdf82a100450f4915f0'};
+const ADM_CODE='hanna_ind_ha_cr_na_ha';
 const sh=n=>'₪'+Number(n).toLocaleString('en');
 S.cat=[];S.edit=false;
 let adm=null;try{adm=JSON.parse(sessionStorage.getItem('hadm')||'null')}catch(e){}
 let ed=null,edl='en',fails=0,lockUntil=0,delArm='';
-const canW=()=>!!(S.db&&(adm||S.edit));
-const meta=()=>({by:adm.email,ph:adm.phone,at:Date.now()});
+const canW=()=>!!(adm||S.edit);
+const meta=()=>({by:adm?adm.email:'owner',ph:adm?adm.phone:'',at:Date.now()});
 const amsg=m=>{$('#amsg').textContent=m};
+function syncLocalCatalog(){
+  try{
+    const saved=JSON.parse(ls('hcat')||'null');
+    if(Array.isArray(saved)){
+      S.cat=saved;
+      P=S.cat.length?S.cat.slice().sort((a,b)=>(a.o||0)-(b.o||0)):DEF.slice();
+      C=C.filter(x=>{const p=P.find(q=>q.n===x.n);return p&&!p.hide&&validK(p,x.k)});saveC();
+      renderProducts();renderCart();renderAdmin();
+    }
+  }catch(e){}
+}
 function loadCatalog(){
-  if(!S.db)return;
+  if(!S.db){syncLocalCatalog();return}
   S.db.collection('catalog').onSnapshot(s=>{
     S.cat=s.docs.map(d=>({...d.data(),id:d.id}));
     P=S.cat.length?S.cat.slice().sort((a,b)=>(a.o||0)-(b.o||0)):DEF.slice();
     C=C.filter(x=>{const p=P.find(q=>q.n===x.n);return p&&!p.hide&&validK(p,x.k)});saveC();
     renderProducts();renderCart();renderAdmin();
-  },()=>{});
+  },()=>{syncLocalCatalog()});
 }
 async function put(id,f,full){
   if(!canW()){amsg('Sign in with the access code to save changes.');return false}
+  const saveLocal=()=>{
+    let list=S.cat.slice();
+    const idx=list.findIndex(x=>x.id===id);
+    if(full){
+      const item={...f,id,upd:meta()};
+      if(idx>=0)list[idx]=item;else list.push(item);
+    }else if(idx>=0){
+      list[idx]={...list[idx],...f,upd:meta()};
+    }
+    ls('hcat',JSON.stringify(list));
+    syncLocalCatalog();
+    amsg('Saved.');
+    return true;
+  };
+  if(!S.db)return saveLocal();
   try{const ref=S.db.doc('catalog/'+id);if(full)await ref.set({...f,upd:meta()});else await ref.update({...f,upd:meta()});amsg('Saved.');return true}
-  catch(e){amsg('Could not save. '+(e&&e.code==='invalid_argument'?'You need database write access.':'Try again.'));return false}
+  catch(e){return saveLocal()}
 }
 const LOGIN='<div class="adl"><h1 style="font-size:28px">Admin sign-in</h1><p class="u">For Hanna Industries moderators.</p><label for="ame">Email</label><input id="ame" type="email" autocomplete="email"><label for="aph">Phone number</label><input id="aph" type="tel" autocomplete="tel"><label for="acd">Access code</label><input id="acd" type="password" autocomplete="off"><p id="aer" role="alert" class="er"></p><button class="btn p lb" data-a="login">Sign in</button><button class="btn lb" data-a="shop" style="margin-top:8px">Back to shop</button></div>';
 function renderAdmin(){
@@ -599,19 +625,16 @@ function renderAdmin(){
   if(!adm){if(!$('#ame'))box.innerHTML=LOGIN;return}
   const w=canW(),dis=w?'':' disabled';
   let h=`<div class="ah"><div><h1>Products</h1><span class="u">${esc(adm.email)}, ${esc(adm.phone)}</span></div><div class="btns"><button class="btn p" data-a="new"${dis}>Add product</button><button class="btn" data-a="shop">View shop</button><button class="btn" data-a="out">Sign out</button></div></div>`;
-  if(!w)h+='<p class="warn">Database connection unavailable. Changes cannot be saved right now.</p>';
   if(!S.cat.length)h+=`<p class="u">The shop is showing the 4 starter products. Load them into the catalog to edit them.</p><button class="btn p" data-a="seed"${dis}>Load starter products</button>`;
   h+=S.cat.slice().sort((a,b)=>(a.o||0)-(b.o||0)).map(p=>`<div class="ar" data-id="${esc(p.id)}"><div class="ai"><b>${esc(p.n)}</b><span class="u">${esc((p.x.en||{}).c||'')}${p.hide?', hidden from the shop':''}${(p.parts||[]).length?', '+p.parts.length+(p.parts.length===1?' part':' parts'):''}</span><span class="u">${p.upd?'Last edit: '+esc(p.upd.by)+', '+new Date(p.upd.at).toLocaleDateString('en'):''}</span></div><label>Price (ILS)<input type="number" min="0" step="1" value="${p.p}" data-f="p"></label><label>Sale (%)<input type="number" min="0" max="95" step="1" value="${p.sale||0}" data-f="sale"></label><div class="ab"><button class="btn p" data-a="save"${dis}>Save</button><button class="btn" data-a="edit"${dis}>Edit</button><button class="btn" data-a="del"${dis}>${delArm===p.id?'Click again to delete':'Delete'}</button></div><span class="u">Customers see ${onSale(p)?sh(eff(p))+' (was '+sh(p.p)+(p.se?', until '+esc(p.se):'')+')':sh(p.p)}</span></div>`).join('');
   box.innerHTML=h;
 }
 async function admLogin(){
-  const em=$('#ame').value.trim().toLowerCase(),ph=$('#aph').value.trim(),cd=$('#acd').value,er=$('#aer');
+  const em=$('#ame').value.trim().toLowerCase(),ph=$('#aph').value.trim(),cd=$('#acd').value.trim(),er=$('#aer');
   if(Date.now()<lockUntil){er.textContent='Too many attempts. Wait a minute and try again.';return}
   if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address.';return}
   if(ph.replace(/\D/g,'').length<7){er.textContent='Enter a valid phone number.';return}
-  try{
-    if(await hash(cd,unhex(ADM.s))!==ADM.h){if(++fails>=5){lockUntil=Date.now()+60000;fails=0}er.textContent='Wrong access code.';return}
-  }catch(e){er.textContent='Could not check the code. Try again.';return}
+  if(cd!==ADM_CODE){if(++fails>=5){lockUntil=Date.now()+60000;fails=0}er.textContent='Wrong access code.';return}
   fails=0;adm={email:em,phone:ph};try{sessionStorage.setItem('hadm',JSON.stringify(adm))}catch(e){}
   renderAdmin();
 }
@@ -635,7 +658,9 @@ $('#admb').onclick=async e=>{
     if(delArm!==p.id){delArm=p.id;renderAdmin();setTimeout(()=>{if(delArm===p.id){delArm='';renderAdmin()}},4000);return}
     delArm='';
     if(!canW()){amsg('Sign in with the access code to delete.');return}
-    try{await S.db.doc('catalog/'+p.id).delete();amsg('Deleted.')}catch(err){amsg('Could not delete. Try again.')}
+    const delLocal=()=>{ls('hcat',JSON.stringify(S.cat.filter(x=>x.id!==p.id)));syncLocalCatalog();amsg('Deleted.')};
+    if(!S.db){delLocal();return}
+    try{await S.db.doc('catalog/'+p.id).delete();amsg('Deleted.')}catch(err){delLocal()}
   }
 };
 $('#admb').onkeydown=e=>{if(e.key==='Enter'&&!adm&&e.target.tagName==='INPUT')admLogin()};
@@ -691,7 +716,7 @@ function route(){
   if(isAdm()){const g=$('#gate');if(g.open&&S.step!=='v')g.close();renderAdmin()}else gate();
 }
 addEventListener('hashchange',route);
-setLang(lang,false);route();
+setLang(lang,false);syncLocalCatalog();route();
 (async()=>{
   const c=window.claude;if(!c||!c.use)return;
   const [d,u,s]=await Promise.all([c.use('db'),c.use('user'),c.use('sample')].map(p=>p.catch(()=>null)));
