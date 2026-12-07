@@ -65,8 +65,8 @@ h1{font-size:clamp(32px,5vw,62px);line-height:1.08;letter-spacing:-.02em}
 .row:last-child{border-bottom:1px solid var(--line)}
 .row:hover{background:var(--card)}
 .row:hover .spin{animation-duration:4s}
-.shape{height:150px;perspective:600px;display:grid;place-items:center;cursor:pointer}
-.shape img.pthumb{width:150px;height:150px;object-fit:cover;border:1px solid var(--line);background:var(--card)}
+.shape{height:150px;perspective:600px;display:grid;place-items:center;cursor:pointer;position:relative}
+.shape img.pthumb{width:150px;height:150px;object-fit:cover;border:1px solid var(--line);background:var(--card);position:relative;z-index:2}
 .tilt{transform-style:preserve-3d;transform:rotateX(-24deg)}
 .shape .spin{animation-duration:12s}
 .row h3{font-size:22px}
@@ -175,7 +175,7 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
 .er{color:var(--hot);min-height:1.6em;margin:8px 0 0}
 .boss-ok{color:var(--acc);font:600 18px "Unbounded",sans-serif;text-align:center;padding:14px;border:1px solid var(--acc);background:var(--card);margin-top:12px}
 .warn{border:1px solid var(--hot);padding:12px 14px;margin:0 0 18px}
-#aed{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+#aed{width:min(580px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
 @media(max-width:820px){.ar{grid-template-columns:1fr 1fr}.ar>.ai,.ar>.ab{grid-column:1/-1}}
 .pts{margin-top:14px}
 .pt2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:14px}
@@ -187,14 +187,24 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
 .pe .sws{margin-top:10px}.pe .sw1{width:32px;height:32px;opacity:.35}.pe .sw1[aria-pressed=true]{opacity:1}
 @media(max-width:480px){.logo{font-size:11px;letter-spacing:.06em;gap:8px}.lgo{width:30px;height:30px}.mbtn span{display:none}}
 .price .btn{display:block;margin-top:10px;margin-inline-start:auto}
-/* Product configuration & gallery modal */
-#pview{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+/* Product configuration & scrollable photo gallery modal */
+#pview{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto}
 .pvh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-.pvgal{border:1px solid var(--line);background:var(--card);padding:14px;margin-bottom:16px}
-.pvmain{height:240px;display:grid;place-items:center;overflow:hidden}
-.pvmain img{max-width:100%;max-height:240px;object-fit:contain}
-.pvthumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.pvth{width:54px;height:54px;border:1px solid var(--line);background:var(--bg);padding:2px;cursor:pointer;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--ink)}
+.pvgal{position:relative;border:1px solid var(--line);background:var(--card);padding:12px;margin-bottom:16px}
+.pvtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:12px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent;-webkit-overflow-scrolling:touch}
+.pvtrack::-webkit-scrollbar{height:6px}
+.pvtrack::-webkit-scrollbar-thumb{background:var(--acc);border-radius:3px}
+.pvslide{flex:0 0 100%;width:100%;height:260px;scroll-snap-align:center;display:grid;place-items:center;overflow:hidden;user-select:none}
+.pvslide img{max-width:100%;max-height:260px;object-fit:contain;pointer-events:none}
+.pvarrow{position:absolute;top:126px;width:36px;height:36px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;z-index:2;opacity:.92;box-shadow:0 0 14px var(--glow)}
+.pvarrow:hover{border-color:var(--acc);color:var(--acc)}
+.pvarrow[hidden]{display:none}
+.pvprev{left:10px}
+.pvnext{right:10px}
+.pvmeta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.pvmeta:empty{display:none}
+.pvthumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;margin-top:8px}
+.pvth{flex:0 0 auto;width:54px;height:54px;border:1px solid var(--line);background:var(--bg);padding:2px;cursor:pointer;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--ink)}
 .pvth[aria-pressed=true]{border:2px solid var(--acc);box-shadow:0 0 12px var(--glow)}
 .pvth img{width:100%;height:100%;object-fit:cover}
 .pvq{display:flex;align-items:center;gap:12px;margin-top:16px}
@@ -259,7 +269,7 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
   <h2 id="aet" style="font-size:22px"></h2>
   <div class="row2"><div><label for="enm">Name</label><input id="enm"></div><div><label for="esh">Look</label><select id="esh"><option value="cube">Cube</option><option value="orb">Sphere</option><option value="layers">Layers</option><option value="rings">Rings</option></select></div></div>
   <div class="row2"><div><label for="epr">Price (ILS)</label><input id="epr" type="number" min="0"></div><div><label for="esl">Sale (%)</label><input id="esl" type="number" min="0" max="95" value="0"></div><div><label for="ese">Sale ends</label><input id="ese" type="date"></div></div>
-  <label for="eimgs">Product photo URLs (one link per line, optional)</label><textarea id="eimgs" rows="2" placeholder="https://i.imgur.com/example1.jpg&#10;https://i.imgur.com/example2.jpg"></textarea>
+  <label for="eimgs">Product photo filenames (one per line, for example: flexi-fidget.jpg)</label><textarea id="eimgs" rows="2" placeholder="flexi-fidget.jpg"></textarea>
   <label><input id="ehd" type="checkbox" style="width:auto;margin-inline-end:8px">Hide from the shop</label>
   <div class="lg" style="margin-top:16px"><button data-el="en">English</button><button data-el="he">עברית</button><button data-el="ar">العربية</button></div>
   <label for="ecat">Category</label><input id="ecat">
@@ -273,7 +283,7 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
   <div class="btns"><button class="btn p" id="esv">Save</button><button class="btn" id="ecx">Cancel</button></div>
 </dialog>
 
-<!-- Pre-Order Product Preview & Color Selection Modal -->
+<!-- Pre-Order Product Preview & Scrollable Photo Gallery Modal -->
 <dialog id="pview" aria-label="Product options">
   <div class="pvh">
     <div>
@@ -282,8 +292,11 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
     </div>
     <button class="mbtn" id="pvx" aria-label="Close">×</button>
   </div>
-  <div class="pvgal">
-    <div class="pvmain" id="pvmain"></div>
+  <div class="pvgal" dir="ltr">
+    <button class="pvarrow pvprev" id="pvprev" type="button" aria-label="Previous photo" hidden>‹</button>
+    <div class="pvtrack" id="pvtrack"></div>
+    <button class="pvarrow pvnext" id="pvnext" type="button" aria-label="Next photo" hidden>›</button>
+    <div class="pvmeta" id="pvmeta"></div>
     <div class="pvthumbs" id="pvthumbs"></div>
   </div>
   <p id="pvd" style="color:var(--mute);margin:0 0 10px"></p>
@@ -340,7 +353,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T={
 en:{prod:'Products',menu:'Menu',lang:'Language',co:'Custom order',chat:'Chat with the seller',ai:'Ask the AI for help',inbox:'Seller inbox',polL:'Store policy',out:'Sign out',asB:'Preview as customer',asS:'Back to seller view',signedAs:'Signed in as ',bossHi:'Hello boss',cls:'Close',
 h1:'Useful things, printed in 3D.',lead:'Hanna Industries makes 3D-printed products for your home and desk. Pick something from the shop or order your own design, printed to order.',
-see:'See products',turn:'Move your pointer over the model to turn it.',h2:'Printed to order.',sub:'Every piece is printed after you order, usually within 3 to 5 business days. Questions and orders go straight to the seller.',order:'Order',chooseOpts:'Select options',add:'Add to cart',cart:'Cart',cartE:'Your cart is empty.',tot:'Total',chk:'Send order to the seller',sent:'Order sent! We will contact you soon.',rm:'Remove',sale:'Sale',pickC:'Choose a colour for each part',
+see:'See products',turn:'Move your pointer over the model to turn it.',h2:'Printed to order.',sub:'Every piece is printed after you order, usually within 3 to 5 business days. Questions and orders go straight to the seller.',order:'Order',chooseOpts:'Select options',swipeHint:'Scroll or swipe to view photos',add:'Add to cart',cart:'Cart',cartE:'Your cart is empty.',tot:'Total',chk:'Send order to the seller',sent:'Order sent! We will contact you soon.',rm:'Remove',sale:'Sale',pickC:'Choose a colour for each part',
 tabS:'Seller',tabA:'AI help',tabI:'Inbox',msgPh:'Write a message',aiPh:'Ask about products, prices, orders',send:'Send',
 chatHi:'Hi! Send a message here and it goes straight to the seller along with your contact info. We will reply via WhatsApp, phone, or email.',saved:'Sent directly to the seller.',none:'No local messages yet. Customer messages sent from this device appear here.',back:'Back',you:'You',seller:'Seller',buyer:'Customer',
 aiHi:'Hi, I can answer questions about our products, prices and orders. What do you need?',aiFb:'The AI assistant is not available right now, so here is our catalog:',aiFb2:'To order, add a product to your cart, or open Menu and choose Custom order.',err:'Could not send. Try again.',
@@ -348,13 +361,10 @@ coH:'Custom order',coD:'What should we print?',coM:'Material',coS:'Approx. size 
 polH:'Store policy',polBtn:'I accept the policy',authH:'Welcome',aIn:'Sign in',aNew:'Create account',em:'Email',ph:'Phone number',pw:'Password',
 eMail:'Enter a valid email address.',ePh:'Enter a valid phone number (at least 7 digits).',ePw:'The password needs at least 6 characters.',eNo:'No account with this email. Create one first.',eBad:'Wrong password.',eBossPw:'Enter the owner password.',eDup:'An account with this email already exists on this device. Sign in instead.',aNote:'Your account is saved on this device. Your password is never stored as readable text.',
 pol:[['Orders','All products are printed to order. Printing takes 3 to 5 business days, plus shipping. For a custom order the seller confirms the price and date before you pay.'],['Returns','If a product arrives damaged or differs from your order, tell us within 14 days and we will reprint or refund it. Custom orders can’t be returned unless they are defective.'],['Prices and payment','Prices are in Israeli shekels (₪). Payment is arranged with the seller in the chat.'],['Privacy','We keep your email, chat messages and orders to serve you, and we don’t sell them. Your language, sign-in and AI chat are saved in this browser.']],
-pr:[['Home decor','A spiral-ribbed vase printed in one continuous pass, with a smooth matte finish.',['22 cm tall','PETG, matte finish']],
-['Lighting','A layered desk lamp that spreads warm, soft light through its thin printed shell.',['Warm LED, USB-C','PLA, 3 colours']],
-['Desk accessories','A honeycomb organizer for pens, cables and small tools. Clip cells together to fit your desk.',['Set of 6 cells','PLA, 8 colours']],
-['Audio accessories','A sturdy headphone stand with a ring base. Fits most over-ear headphones.',['30 cm tall','PETG, 5 colours']]]},
+pr:[]},
 he:{prod:'מוצרים',menu:'תפריט',lang:'שפה',co:'הזמנה מותאמת אישית',chat:'צ׳אט עם המוכר',ai:'עזרה מה־AI',inbox:'תיבת המוכר',polL:'מדיניות החנות',out:'התנתקות',asB:'תצוגה כלקוח',asS:'חזרה לתצוגת מוכר',signedAs:'מחובר כ־',bossHi:'Hello boss',cls:'סגירה',
 h1:'חפצים שימושיים, מודפסים בתלת־ממד.',lead:'Hanna Industries מייצרת מוצרים מודפסים בתלת־ממד לבית ולשולחן. בחרו מהחנות או הזמינו עיצוב משלכם, מודפס לפי הזמנה.',
-see:'לצפייה במוצרים',turn:'הזיזו את העכבר מעל הדגם כדי לסובב אותו.',h2:'מודפס לפי הזמנה.',sub:'כל פריט מודפס אחרי ההזמנה, בדרך כלל תוך 3 עד 5 ימי עסקים. הזמנות ושאלות מגיעות ישירות למוכר.',order:'הזמנה',chooseOpts:'בחירת צבעים ותמונות',add:'הוספה לעגלה',cart:'עגלה',cartE:'העגלה ריקה.',tot:'סה״כ',chk:'שליחת ההזמנה למוכר',sent:'ההזמנה נשלחה! ניצור איתך קשר בקרוב.',rm:'הסרה',sale:'מבצע',pickC:'בחרו צבע לכל חלק',
+see:'לצפייה במוצרים',turn:'הזיזו את העכבר מעל הדגם כדי לסובב אותו.',h2:'מודפס לפי הזמנה.',sub:'כל פריט מודפס אחרי ההזמנה, בדרך כלל תוך 3 עד 5 ימי עסקים. הזמנות ושאלות מגיעות ישירות למוכר.',order:'הזמנה',chooseOpts:'בחירת צבעים ותמונות',swipeHint:'גללו או החליקו לצפייה בתמונות',add:'הוספה לעגלה',cart:'עגלה',cartE:'העגלה ריקה.',tot:'סה״כ',chk:'שליחת ההזמנה למוכר',sent:'ההזמנה נשלחה! ניצור איתך קשר בקרוב.',rm:'הסרה',sale:'מבצע',pickC:'בחרו צבע לכל חלק',
 tabS:'מוכר',tabA:'עזרת AI',tabI:'הודעות',msgPh:'כתבו הודעה',aiPh:'שאלו על מוצרים, מחירים והזמנות',send:'שליחה',
 chatHi:'שלום! כתבו כאן הודעה והיא תישלח ישירות למוכר יחד עם פרטי הקשר שלכם. נחזור אליכם בוואטסאפ, בטלפון או באימייל.',saved:'נשלח ישירות למוכר.',none:'אין הודעות מקומיות עדיין.',back:'חזרה',you:'אני',seller:'מוכר',buyer:'לקוח',
 aiHi:'שלום, אפשר לשאול אותי על המוצרים, המחירים וההזמנות. במה אפשר לעזור?',aiFb:'עוזר ה־AI לא זמין כרגע, אז הנה הקטלוג שלנו:',aiFb2:'כדי להזמין הוסיפו מוצר לעגלה, או פתחו תפריט ובחרו ״הזמנה מותאמת אישית״.',err:'השליחה נכשלה. נסו שוב.',
@@ -362,13 +372,10 @@ coH:'הזמנה מותאמת אישית',coD:'מה להדפיס עבורכם?',c
 polH:'מדיניות החנות',polBtn:'אני מאשר/ת את המדיניות',authH:'ברוכים הבאים',aIn:'כניסה',aNew:'יצירת חשבון',em:'אימייל',ph:'מספר טלפון',pw:'סיסמה',
 eMail:'הזינו כתובת אימייל תקינה.',ePh:'הזינו מספר טלפון תקין (לפחות 7 ספרות).',ePw:'הסיסמה צריכה להכיל לפחות 6 תווים.',eNo:'אין חשבון עם האימייל הזה. צרו חשבון קודם.',eBad:'הסיסמה שגויה.',eBossPw:'הזינו את סיסמת הבעלים.',eDup:'כבר קיים חשבון עם האימייל הזה במכשיר הזה. היכנסו אליו.',aNote:'החשבון נשמר במכשיר הזה. הסיסמה לא נשמרת כטקסט קריא.',
 pol:[['הזמנות','כל המוצרים מודפסים לפי הזמנה. ההדפסה אורכת 3 עד 5 ימי עסקים, ומשלוח נוסף על כך. בהזמנה מותאמת אישית המוכר יאשר מחיר ומועד לפני התשלום.'],['החזרות','אם מוצר הגיע פגום או שונה מההזמנה, עדכנו אותנו תוך 14 ימים ונדפיס מחדש או נחזיר כסף. הזמנות מותאמות אישית אינן ניתנות להחזרה אלא אם יש בהן פגם.'],['מחירים ותשלום','המחירים בשקלים חדשים (₪). התשלום מתואם עם המוכר בצ׳אט.'],['פרטיות','אנחנו שומרים את האימייל, הודעות הצ׳אט וההזמנות שלכם כדי לשרת אתכם, ולא מוכרים אותם. השפה, ההתחברות ושיחת ה־AI נשמרות בדפדפן הזה.']],
-pr:[['עיצוב הבית','אגרטל עם צלעות ספיראליות שמודפס במעבר רציף אחד, עם גימור מט חלק.',['גובה 22 ס״מ','PETG בגימור מט']],
-['תאורה','מנורת שולן בשכבות שמפזרת אור חם ורך דרך הקליפה המודפסת הדקה.',['LED חם, USB-C','PLA, 3 צבעים']],
-['אביזרים לשולחן','מארגן בצורת חלת דבש לעטים, כבלים וכלים קטנים. מחברים תאים כדי להתאים לשולחן.',['סט של 6 תאים','PLA, 8 צבעים']],
-['אביזרי שמע','מעמד אוזניות יציב עם בסיס טבעתי. מתאים לרוב האוזניות הסוגרות.',['גובה 30 ס״מ','PETG, 5 צבעים']]]},
+pr:[]},
 ar:{prod:'المنتجات',menu:'القائمة',lang:'اللغة',co:'طلب مخصّص',chat:'محادثة مع البائع',ai:'اسأل الذكاء الاصطناعي',inbox:'صندوق البائع',polL:'سياسة المتجر',out:'تسجيل الخروج',asB:'المعاينة كعميل',asS:'العودة إلى عرض البائع',signedAs:'مسجّل الدخول باسم ',bossHi:'Hello boss',cls:'إغلاق',
 h1:'أشياء مفيدة، مطبوعة بثلاثة أبعاد.',lead:'تصنع Hanna Industries منتجات مطبوعة ثلاثية الأبعاد للمنزل والمكتب. اختر من المتجر أو اطلب تصميمك الخاص، يُطبع عند الطلب.',
-see:'تصفّح المنتجات',turn:'حرّك المؤشر فوق النموذج لتدويره.',h2:'يُطبع عند الطلب.',sub:'تُطبع كل قطعة بعد الطلب، عادةً خلال 3 إلى 5 أيام عمل. الطلبات والأسئلة تصل مباشرة إلى البائع.',order:'طلب',chooseOpts:'اختر الألوان والصور',add:'أضف إلى السلة',cart:'السلة',cartE:'السلة فارغة.',tot:'الإجمالي',chk:'إرسال الطلب إلى البائع',sent:'تم إرسال الطلب! سنتواصل معك قريبًا.',rm:'إزالة',sale:'تخفيض',pickC:'اختر لونًا لكل جزء',
+see:'تصفّح المنتجات',turn:'حرّك المؤشر فوق النموذج لتدويره.',h2:'يُطبع عند الطلب.',sub:'تُطبع كل قطعة بعد الطلب، عادةً خلال 3 إلى 5 أيام عمل. الطلبات والأسئلة تصل مباشرة إلى البائع.',order:'طلب',chooseOpts:'اختر الألوان والصور',swipeHint:'مرّر لمشاهدة الصور',add:'أضف إلى السلة',cart:'السلة',cartE:'السلة فارغة.',tot:'الإجمالي',chk:'إرسال الطلب إلى البائع',sent:'تم إرسال الطلب! سنتواصل معك قريبًا.',rm:'إزالة',sale:'تخفيض',pickC:'اختر لونًا لكل جزء',
 tabS:'البائع',tabA:'مساعدة الذكاء',tabI:'الرسائل',msgPh:'اكتب رسالة',aiPh:'اسأل عن المنتجات والأسعار والطلبات',send:'إرسال',
 chatHi:'مرحبًا! اكتب رسالتك هنا وستصل مباشرة إلى البائع مع معلومات التواصل الخاصة بك. سنرد عليك عبر واتساب أو الهاتف أو البريد الإلكتروني.',saved:'تُرسل مباشرة إلى البائع.',none:'لا توجد رسائل محلية بعد.',back:'رجوع',you:'أنا',seller:'البائع',buyer:'عميل',
 aiHi:'مرحبًا، يمكنني الإجابة عن المنتجات والأسعار والطلبات. بماذا أساعدك؟',aiFb:'مساعد الذكاء الاصطناعي غير متاح الآن، وهذا كتالوجنا:',aiFb2:'للطلب أضف منتجًا إلى السلة، أو افتح القائمة واختر «طلب مخصّص».',err:'تعذّر الإرسال. حاول مجددًا.',
@@ -376,17 +383,178 @@ coH:'طلب مخصّص',coD:'ماذا نطبع لك؟',coM:'المادة',coS:'�
 polH:'سياسة المتجر',polBtn:'أوافق على السياسة',authH:'أهلًا بك',aIn:'تسجيل الدخول',aNew:'إنشاء حساب',em:'البريد الإلكتروني',ph:'رقم الهاتف',pw:'كلمة المرور',
 eMail:'أدخل بريدًا إلكترونيًا صحيحًا.',ePh:'أدخل رقم هاتف صحيحًا (7 أرقام على الأقل).',ePw:'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.',eNo:'لا يوجد حساب بهذا البريد. أنشئ حسابًا أولًا.',eBad:'كلمة المرور غير صحيحة.',eBossPw:'أدخل كلمة مرور المالك.',eDup:'يوجد حساب بهذا البريد على هذا الجهاز. سجّل الدخول.',aNote:'يُحفظ الحساب على هذا الجهاز. لا تُحفظ كلمة المرور كنص مقروء.',
 pol:[['الطلبات','تُطبع جميع المنتجات عند الطلب. تستغرق الطباعة من 3 إلى 5 أيام عمل، والشحن إضافي. في الطلب المخصّص يؤكد البائع السعر والموعد قبل الدفع.'],['الإرجاع','إذا وصل المنتج تالفًا أو مختلفًا عن طلبك، أبلغنا خلال 14 يومًا ونعيد الطباعة أو نرد المبلغ. لا تُرجع الطلبات المخصّصة إلا إذا كان فيها عيب.'],['الأسعار والدفع','الأسعار بالشيكل الجديد (₪). يُنسَّق الدفع مع البائع في المحادثة.'],['الخصوصية','نحتفظ ببريدك الإلكتروني ورسائل المحادثة وطلباتك لخدمتك، ولا نبيعها. تُحفظ اللغة وتسجيل الدخول ومحادثة الذكاء الاصطناعي في هذا المتصفح.']],
-pr:[['ديكور المنزل','مزهرية بأضلاع حلزونية تُطبع بمسار واحد متواصل مع سطح مطفي ناعم.',['الارتفاع 22 سم','PETG بسطح مطفي']],
-['الإضاءة','مصباح مكتب بطبقات ينشر ضوءًا دافئًا وناعمًا عبر غلافه المطبوع الرقيق.',['LED دافئ، USB-C','PLA، 3 ألوان']],
-['إكسسوارات المكتب','منظّم بشكل خلية نحل للأقلام والكابلات والأدوات الصغيرة. صل الخلايا معًا لتناسب مكتبك.',['مجموعة من 6 خلايا','PLA، 8 ألوان']],
-['إكسسوارات الصوت','حامل سماعات متين بقاعدة حلقية. يناسب معظم السماعات المغلقة.',['الارتفاع 30 سم','PETG، 5 ألوان']]]}
+pr:[]}
 };
+const C_ALL=['black','white','grey','red','orange','yellow','green','teal','blue','purple','pink','brown'];
+const C_XMAS=['green','red','white','yellow','brown','orange'];
+const mkP=(id,o,n,slug,s,p,cEn,dEn,aEn,bEn,cHe,dHe,aHe,bHe,cAr,dAr,aAr,bAr,parts)=>({
+  id,o,n,s,z:s==='cube'?100:120,p,sale:0,
+  imgs:[slug+'.jpg',slug+'-2.jpg',slug+'-3.jpg'],
+  parts,
+  x:{en:{c:cEn,d:dEn,a:aEn,b:bEn},he:{c:cHe,d:dHe,a:aHe,b:bHe},ar:{c:cAr,d:dAr,a:aAr,b:bAr}}
+});
 const DEF=[
-  {n:'Vortex Vase',s:'layers',z:120,p:129,imgs:[],parts:[{n:'Body',c:['white','black','grey','teal','blue']}]},
-  {n:'Lumen Lamp',s:'orb',z:120,p:189,imgs:[],parts:[{n:'Shade',c:['white','yellow','orange']},{n:'Base',c:['black','grey','brown']}]},
-  {n:'Hex Organizer',s:'cube',z:100,p:79,imgs:[],parts:[{n:'Cells',c:['black','white','grey','blue','green','red','orange','yellow']}]},
-  {n:'Halo Stand',s:'rings',z:120,p:99,imgs:[],parts:[{n:'Stand',c:['black','white','grey','red','blue']}]}
-].map((p,i)=>({...p,id:'p'+i,o:i,sale:0,x:Object.fromEntries(['en','he','ar'].map(l=>{const r=T[l].pr[i];return [l,{c:r[0],d:r[1],a:r[2][0],b:r[2][1]}]}))}));
+  mkP('p1',1,'Flexi Fidget','flexi-fidget','layers',25,
+    'Fidget toys','Flexible articulated fidget printed in one piece for smooth hand motion.','Print-in-place','PLA, 12 colours',
+    'צעצועי פידג׳ט','פידג׳ט גמיש ומפרקי שמודפס כיחידה אחת לתנועה חלקה ביד.','הדפסה כיחידה אחת','PLA, 12 צבעים',
+    'ألعاب فيدجت','فيدجت مرن ومفصلي يُطبع كقطعة واحدة لحركة سلسة في اليد.','طباعة قطعة واحدة','PLA، 12 لونًا',
+    [{n:'Body',c:C_ALL}]),
+  mkP('p2',2,'Mini Sour Patch Kids - Flexi','sour-patch','layers',25,
+    'Flexi figures','Cute pocket-sized articulated Sour Patch figure with movable limbs.','Mini pocket size','PLA, 12 colours',
+    'דמויות גמישות','דמות מיני גמישה וחמודה בגודל כיס עם גפיים זזות.','גודל מיני לכיס','PLA, 12 צבעים',
+    'مجسمات مرنة','مجسم صغير لطيف بحجم الجيب بأطراف متحركة.','حجم جيب صغير','PLA، 12 لونًا',
+    [{n:'Figure',c:['red','orange','yellow','green','blue','pink','purple','teal']}]),
+  mkP('p3',3,'Infinity Cube','infinity-cube','cube',35,
+    'Fidget toys','Endless folding cube with smooth 3D-printed hinges for stress relief.','8 interlocking blocks','PLA, 12 colours',
+    'צעצועי פידג׳ט','קוביית אינסוף מתקפלת עם צירים חלקים להפגת מתח.','8 קוביות משולבות','PLA, 12 צבעים',
+    'ألعاب فيدجت','مكعب لا نهائي قابل للطي بمفاصل سلسة لتخفيف التوتر.','8 مكعبات مترابطة','PLA، 12 لونًا',
+    [{n:'Blocks',c:C_ALL},{n:'Hinges',c:['black','white','grey','red','blue']}]),
+  mkP('p4',4,'Gear fidget spinner','gear-spinner','rings',30,
+    'Fidget toys','Planetary gear spinner with interlocking teeth that spin smoothly in your fingers.','Planetary gear design','PLA, 12 colours',
+    'צעצועי פידג׳ט','ספינר גלגלי שיניים פלנטריים המסתובבים בצורה חלקה בין האצבעות.','מנגנון גלגלי שיניים','PLA, 12 צבעים',
+    'ألعاب فيدجت','سبينر تروس كوكبية متداخلة تدور بسلاسة بين أصابعك.','تصميم تروس كوكبية','PLA، 12 لونًا',
+    [{n:'Outer Ring',c:C_ALL},{n:'Gears',c:C_ALL}]),
+  mkP('p5',5,'Mini Christmas Tree','mini-christmas-tree','layers',25,
+    'Seasonal & Holiday','Compact spiral 3D-printed Christmas tree for desks, shelves, and holiday gifts.','Mini desk size','PLA, 6 colours',
+    'חגים ועונות','עץ חג מולד ספירלי קומפקטי לשולחן, למדף או כמתנת חג.','גודל מיני לשולחן','PLA, 6 צבעים',
+    'مواسم وأعياد','شجرة عيد ميلاد حلزونية صغيرة للمكتب والرفوف والهدايا.','حجم مكتب صغير','PLA، 6 ألوان',
+    [{n:'Tree',c:C_XMAS}]),
+  mkP('p6',6,'Mini Slime Fluid Cube','slime-cube','cube',30,
+    'Fidget toys','Satisfying textured slime-drip cube that fits right in your palm.','Compact cube','PLA, 12 colours',
+    'צעצועי פידג׳ט','קוביית סליים מעוצבת במרקם נעים שמתאימה בדיוק לכף היד.','קובייה קומפקטית','PLA, 12 צבעים',
+    'ألعاب فيدجت','مكعب سائل بتصميم انسيابي مريح يناسب راحة يدك.','مكعب مدمج','PLA، 12 لونًا',
+    [{n:'Cube',c:C_ALL}]),
+  mkP('p7',7,'Insane Star fidget','star-fidget','rings',35,
+    'Fidget toys','Nested geometric star fidget that expands and telescopes smoothly in your hand.','Telescoping star layers','PLA, 12 colours',
+    'צעצועי פידג׳ט','פידג׳ט כוכב גיאומטרי רב-שכבתי שנפתח ונסגר בתנועה מהפנטת.','שכבות כוכב טלסקופיות','PLA, 12 צבעים',
+    'ألعاب فيدجت','فيدجت نجمة هندسية متعددة الطبقات تتمدد وتنكمش بسلاسة في يدك.','طبقات نجمية متداخلة','PLA، 12 لونًا',
+    [{n:'Star',c:C_ALL}]),
+  mkP('p8',8,'Articulated Small Snake','snake','layers',30,
+    'Articulated animals','Flexible segmented snake that slithers and poses realistically on any surface.','Print-in-place joints','PLA, 12 colours',
+    'חיות מפרקיות','נחש מפרקי גמיש שמתפתל ומקבל תנוחות טבעיות על כל משטח.','מפרקים גמישים','PLA, 12 צבעים',
+    'حيوانات مفصلية','ثعبان مفصلي مرن ينزلق ويتشكل بواقعية على أي سطح.','مفاصل مرنة','PLA، 12 لونًا',
+    [{n:'Body',c:C_ALL}]),
+  mkP('p9',9,'Lizard Articulated','lizard','layers',35,
+    'Articulated animals','Detailed articulated lizard with movable legs, spine, and tail.','Movable limbs & tail','PLA, 12 colours',
+    'חיות מפרקיות','לטאה מפרקית מפורטת עם רגליים, שדרה וזנב נעים.','רגליים וזנב נעים','PLA, 12 צבעים',
+    'حيوانات مفصلية','سحلية مفصلية دقيقة بأرجل وعمود فقري وذيل متحرك.','أطراف وذيل متحرك','PLA، 12 لونًا',
+    [{n:'Lizard',c:C_ALL}]),
+  mkP('p10',10,'PS5 Controller Stand','ps5-holder','cube',55,
+    'Gaming accessories','Custom-fitted display and resting stand for PlayStation 5 DualSense controllers.','Fits PS5 DualSense','PETG / PLA, 12 colours',
+    'אביזרי גיימינג','מעמד יציב ומותאם אישית לשלט PlayStation 5 DualSense.','מותאם לשלט PS5','PETG / PLA, 12 צבעים',
+    'إكسسوارات الألعاب','حامل أنيق ومصمم خصيصًا لوحدة تحكم PlayStation 5 DualSense.','يناسب يد PS5','PETG / PLA، 12 لونًا',
+    [{n:'Stand',c:C_ALL}]),
+  mkP('p11',11,'Table side data cable clamp','cable-clamp','cube',25,
+    'Desk accessories','Clip-on desk edge organizer that keeps charging and data cables from falling off your table.','Clips onto desk edge','PETG / PLA, 12 colours',
+    'אביזרים לשולחן','תפסן לשפת השולחן שמונע מכבלי טעינה ונתונים ליפול לרצפה.','מתחבר לשפת השולחן','PETG / PLA, 12 צבעים',
+    'إكسسوارات المكتب','مشبك يثبت على حافة الطاولة لمنع سقوط كابلات الشحن والبيانات.','يثبت على حافة المكتب','PETG / PLA، 12 لونًا',
+    [{n:'Clamp',c:C_ALL}]),
+  mkP('p12',12,'Airplane wings for Pencil','pencil-wings','layers',20,
+    'School & Desk','Slip-on airplane wings and tail fin that turn any standard pencil into a glider.','Fits standard pencils','PLA, 12 colours',
+    'בית ספר ושולחן','כנפי מטוס וזנב שמתלבשים על כל עיפרון רגיל והופכים אותו לדאון.','מתאים לעפרונות רגילים','PLA, 12 צבעים',
+    'المدرسة والمكتب','أجنحة طائرة وذيل يركبان على أي قلم رصاص عادي ليحولاه إلى طائرة.','يناسب الأقلام العادية','PLA، 12 لونًا',
+    [{n:'Wings',c:C_ALL}]),
+  mkP('p13',13,'Throttle Fidget','throttle-fidget','cube',35,
+    'Fidget toys','Aviation-style sliding throttle lever with tactile detents for satisfying clicks.','Tactile click mechanism','PLA, 12 colours',
+    'צעצועי פידג׳ט','ידית מצערת בסגנון תעופה עם קליקים מורגשים לתחושה מספקת.','מנגנון קליקים','PLA, 12 צבעים',
+    'ألعاب فيدجت','ذراع تحكم طيران منزلق بنقرات ملموسة لتجربة ممتعة.','آلية نقر ملموسة','PLA، 12 لونًا',
+    [{n:'Base',c:C_ALL},{n:'Lever',c:C_ALL}]),
+  mkP('p14',14,'Twisty Fidget Cheese Block','cheese-fidget','cube',30,
+    'Fidget toys','Playful Swiss cheese block with twisting segments that rotate smoothly.','Rotating segments','PLA, 12 colours',
+    'צעצועי פידג׳ט','קוביית גבינה צהובה שובבה עם חלקים מסתובבים.','חלקים מסתובבים','PLA, 12 צבעים',
+    'ألعاب فيدجت','مكعب جبن مرح بأجزاء دوارة تتحرك بسلاسة.','أجزاء دوارة','PLA، 12 لونًا',
+    [{n:'Cheese',c:['yellow','orange','white','pink','blue','green']}]),
+  mkP('p15',15,'Mini Twisty Sphere Fidget Toy','twisty','orb',30,
+    'Fidget toys','Pocket-sized twisting sphere with interlocking rings that spin independently.','Pocket sphere','PLA, 12 colours',
+    'צעצועי פידג׳ט','כדור מסתובב בגודל כיס עם טבעות משולבות הנעות בנפרד.','כדור בגודל כיס','PLA, 12 צבעים',
+    'ألعاب فيدجت','كرة دوارة بحجم الجيب بحلقات متداخلة تدور بشكل مستقل.','كرة بحجم الجيب','PLA، 12 لونًا',
+    [{n:'Sphere',c:C_ALL}]),
+  mkP('p16',16,'Flexi Manta Ray Articulated','manta-ray','layers',40,
+    'Articulated animals','Graceful articulated manta ray with flexible wing flaps that ripple like swimming.','Flexible wings','PLA, 12 colours',
+    'חיות מפרקיות','מנטה ריי מפרקית עם כנפיים גמישות הנעות כמו בשחייה.','כנפיים גמישות','PLA, 12 צבעים',
+    'حيوانات مفصلية','سمكة شيطان البحر مفصلية بأجنحة مرنة تتموج وكأنها تسبح.','أجنحة مرنة','PLA، 12 لونًا',
+    [{n:'Body',c:C_ALL}]),
+  mkP('p17',17,'Cute Snakey','cute-snakey','layers',30,
+    'Articulated animals','Adorable big-eyed articulated little snake that curls around fingers or desk items.','Cute chibi style','PLA, 12 colours',
+    'חיות מפרקיות','נחשון חמוד עם עיניים גדולות שמתלפף סביב האצבעות או על השולחן.','עיצוב חמוד','PLA, 12 צבעים',
+    'حيوانات مفصلية','ثعبان صغير لطيف بعيون كبيرة يلتف حول الأصابع أو أغراض المكتب.','تصميم لطيف','PLA، 12 لونًا',
+    [{n:'Body',c:C_ALL},{n:'Eyes',c:['black','white','blue','green']}]),
+  mkP('p18',18,'Hexagon Fidget','hexagon','rings',35,
+    'Fidget toys','Multi-ring nested hexagon fidget that ripples and flips smoothly in your hands.','Nested hex rings','PLA, 12 colours',
+    'צעצועי פידג׳ט','פידג׳ט משושה רב-טבעתי שמתהפך וגולש בצורה חלקה בידיים.','טבעות משושה','PLA, 12 צבעים',
+    'ألعاب فيدجت','فيدجت سداسي متعدد الحلقات المتداخلة ينقلب وينساب بسلاسة في يدك.','حلقات سداسية متداخلة','PLA، 12 لونًا',
+    [{n:'Hexagon',c:C_ALL}]),
+  mkP('p19',19,'Joystick Fidget','joystick-fidget','orb',30,
+    'Fidget toys','Thumb-sized gaming joystick fidget that tilts and springs back in every direction.','360° thumb movement','PLA, 12 colours',
+    'צעצועי פידג׳ט','פידג׳ט ג׳ויסטיק בגודל אגודל שזז וקופץ חזרה לכל כיוון.','תנועה 360 מעלות','PLA, 12 צבעים',
+    'ألعاب فيدجت','فيدجت عصا تحكم بحجم الإبهام يميل ويعود في كل الاتجاهات.','حركة 360 درجة','PLA، 12 لونًا',
+    [{n:'Base',c:C_ALL},{n:'Stick',c:C_ALL}]),
+  mkP('p20',20,'Spiral Twist Fidget Toy','spiral-fidget','layers',35,
+    'Fidget toys','Optical-illusion spiral cone pass-through fidget that twists cleanly through itself.','Pass-through spiral','PLA, 12 colours',
+    'צעצועי פידג׳ט','פידג׳ט חרוט ספירלי באשליה אופטית שעובר דרך עצמו בתנועה חלקה.','ספירלה חולפת','PLA, 12 צבעים',
+    'ألعاب فيدجت','فيدجت مخروطي حلزوني بخدعة بصرية ينزلق عبر نفسه بسلاسة.','حلزون متداخل','PLA، 12 لونًا',
+    [{n:'Outer Piece',c:C_ALL},{n:'Inner Core',c:C_ALL}]),
+  mkP('p21',21,'Articulated Lobster','lobster','layers',45,
+    'Articulated animals','Detailed articulated lobster with movable claws, legs, and segmented tail.','Movable claws & tail','PLA, 12 colours',
+    'חיות מפרקיות','לובסטר מפרקי מפורט עם צבתות, רגליים וזנב נעים.','צבתות וזנב נעים','PLA, 12 צבעים',
+    'حيوانات مفصلية','كركند مفصلي دقيق بمخالب وأرجل وذيل مفصلي متحرك.','مخالب وذيل متحرك','PLA، 12 لونًا',
+    [{n:'Lobster',c:['red','orange','blue','black','white','pink','purple']}]),
+  mkP('p22',22,'Flexi Baby dragon','baby-dragon','layers',45,
+    'Articulated dragons','Cute baby dragon with articulated wings, neck, and tail that sits or curls up.','Articulated wings & tail','PLA, 12 colours',
+    'דרקונים מפרקיים','דרקון תינוק חמוד עם כנפיים, צוואר וזנב מפרקיים.','כנפיים וזנב מפרקיים','PLA, 12 צבעים',
+    'تنانين مفصلية','تنين صغير لطيف بأجنحة ورقبة وذيل مفصلي متحرك.','أجنحة وذيل مفصلي','PLA، 12 لونًا',
+    [{n:'Dragon',c:C_ALL}]),
+  mkP('p23',23,'Fat Gingerbread','fat-gingerbread','cube',35,
+    'Seasonal & Holiday','Chubby, cheerful 3D-printed gingerbread figure for holiday shelves and gifts.','Festive decor figure','PLA, 6 colours',
+    'חגים ועונות','דמות איש ג׳ינג׳ר שמנמן ושמח למדף החג או כמתנה.','דמות לחג','PLA, 6 צבעים',
+    'مواسم وأعياد','مجسم رجل الزنجبيل الممتلئ والمرح لديكور الأعياد والهدايا.','مجسم احتفالي','PLA، 6 ألوان',
+    [{n:'Body',c:['brown','orange','white','red','green']},{n:'Icing',c:['white','red','green']}]),
+  mkP('p24',24,'Impossible Passthrough Secret Present','secret-present','cube',45,
+    'Gift boxes & Puzzles','Optical-illusion spiral gift box with a hidden compartment inside.','Hidden compartment','PLA, 12 colours',
+    'קופסאות מתנה וחידות','קופסת מתנה ספירלית באשליה אופטית עם תא סודי בפנים.','תא סודי פנימי','PLA, 12 צבעים',
+    'صناديق هدايا وألغاز','صندوق هدايا حلزوني بخدعة بصرية مع حجرة سرية بالداخل.','حجرة سرية داخلية','PLA، 12 لونًا',
+    [{n:'Box',c:C_ALL},{n:'Ribbon',c:C_ALL}]),
+  mkP('p25',25,'Mini Gingerbread Dragon','mini-gingerbread-dragon','layers',40,
+    'Articulated dragons','Pocket-sized gingerbread-themed articulated dragon with icing details.','Mini holiday dragon','PLA, 6 colours',
+    'דרקונים מפרקיים','דרקון ג׳ינג׳ר מפרקי בגודל מיני עם עיטורי זיגוג.','דרקון חג קטן','PLA, 6 צבעים',
+    'تنانين مفصلية','تنين الزنجبيل المفصلي الصغير بتفاصيل التزيين الاحتفالية.','تنين أعياد صغير','PLA، 6 ألوان',
+    [{n:'Dragon',c:['brown','orange','white','red','green']}]),
+  mkP('p26',26,'Articulated Christmas Dragon','christmas-dragon','layers',65,
+    'Articulated dragons','Full-length festive articulated dragon with holiday horns and flexible spine.','Full-size articulated','PLA, 6 colours',
+    'דרקונים מפרקיים','דרקון חג מולד מפרקי מלא עם קרניים חגיגיות ושדרה גמישה.','גודל מלא מפרקי','PLA, 6 צבעים',
+    'تنانين مفصلية','تنين عيد الميلاد المفصلي الكامل بقرون احتفالية وعمود فقري مرن.','حجم كامل مفصلي','PLA، 6 ألوان',
+    [{n:'Dragon',c:C_XMAS}]),
+  mkP('p27',27,'Christmas Tree','christmas-tree','layers',45,
+    'Seasonal & Holiday','Classic layered 3D-printed Christmas tree centerpiece for holiday decor.','Tabletop centerpiece','PLA, 6 colours',
+    'חגים ועונות','עץ חג מולד קלאסי בשכבות לעיצוב השולחן והבית.','קישוט מרכזי לשולחן','PLA, 6 צבעים',
+    'مواسم وأعياد','شجرة عيد ميلاد كلاسيكية بطبقات أنيقة لتزيين الطاولة والمنزل.','قطعة ديكور مركزية','PLA، 6 ألوان',
+    [{n:'Tree',c:C_XMAS}]),
+  mkP('p28',28,'Gingerbread Dragon','gingerbread-dragon','layers',65,
+    'Articulated dragons','Full-size articulated gingerbread dragon with cookie texture and festive accents.','Full-size articulated','PLA, 6 colours',
+    'דרקונים מפרקיים','דרקון ג׳ינג׳ר מפרקי בגודל מלא במרקם עוגייה ועיטורי חג.','גודל מלא מפרקי','PLA, 6 צבעים',
+    'تنانين مفصلية','تنين الزنجبيل المفصلي بالحجم الكامل بنقش البسكويت ولمسات احتفالية.','حجم كامل مفصلي','PLA، 6 ألوان',
+    [{n:'Dragon',c:['brown','orange','white','red','green']}]),
+  mkP('p29',29,'Modern Christmas Trees Japandi Style','japandi-tree','layers',50,
+    'Seasonal & Holiday','Minimalist fluted Japandi-style holiday tree with clean architectural ridges.','Minimalist ribbed design','PLA, 12 colours',
+    'חגים ועונות','עץ חג מינימליסטי בסגנון ג׳פנדי עם צלעות נקיות ומודרניות.','עיצוב מינימליסטי','PLA, 12 צבעים',
+    'مواسم وأعياد','شجرة عيد ميلاد عصرية بأسلوب جاباندي البسيط مع أضلاع هندسية أنيقة.','تصميم عصري بسيط','PLA، 12 لونًا',
+    [{n:'Tree',c:C_ALL}]),
+  mkP('p30',30,'The Banana Sword Katana Blade','banana-sword','layers',75,
+    'Prop swords','Telescoping banana katana sword that flicks open from a banana hilt into a full blade.','Retractable blade','PLA, 12 colours',
+    'חרבות צעצוע','חרב קטאנה בננה טלסקופית שנשלפת מתוך ידית בננה ללהב מלא.','להב נשלף','PLA, 12 צבעים',
+    'سيوف استعراضية','سيف كاتانا الموزة القابل للتمدد الذي يخرج من مقبض موزة إلى نصل كامل.','نصل قابل للسحب','PLA، 12 لونًا',
+    [{n:'Banana Hilt',c:['yellow','green','brown','pink']},{n:'Blade',c:C_ALL}]),
+  mkP('p31',31,'Collapsing wand','wand','layers',45,
+    'Props & Magic','Telescoping magic wand that extends with a flick of the wrist and collapses compactly.','Telescoping segments','PLA, 12 colours',
+    'אביזרים וקסמים','שרביט קסמים טלסקופי שנפתח בהנפת יד ומתקפל לגודל קומפקטי.','חוליות טלסקופיות','PLA, 12 צבעים',
+    'إكسسوارات وسحر','عصا سحرية قابلة للتمدد تفتح بحركة معصم وتنطوي بحجم مدمج.','حلقات متداخلة','PLA، 12 لونًا',
+    [{n:'Handle',c:C_ALL},{n:'Tip',c:C_ALL}]),
+  mkP('p32',32,'Collapsing Candy Cane Sword','candy-cane-sword','layers',75,
+    'Prop swords','Festive striped candy cane telescoping sword with a retractable blade.','Retractable blade','PLA, 6 colours',
+    'חרבות צעצוע','חרב מקל סבא חגיגית בפסים עם להב טלסקופי נשלף.','להב נשלף','PLA, 6 צבעים',
+    'سيوف استعراضية','سيف حلوى العيد المخطط القابل للتمدد بنصل قابل للسحب.','نصل قابل للسحب','PLA، 6 ألوان',
+    [{n:'Hilt',c:['red','white','green']},{n:'Blade',c:['red','white','green']}])
+];
 let P=DEF.slice();
 const eff=p=>p.sale>0&&(!p.se||Date.now()<=Date.parse(p.se)+864e5)?Math.round(p.p*(100-p.sale)/100):p.p;
 const onSale=p=>eff(p)<p.p;
@@ -440,7 +608,9 @@ function renderProducts(){
   $('#prods').innerHTML=P.filter(p=>!p.hide).map(p=>{
     const x=p.x[lang]||p.x.en;
     const imgs=p.imgs||[];
-    const vis=imgs.length?`<img class="pthumb" src="${esc(imgs[0])}" alt="${esc(p.n)}">`:`<div class="tilt"><div class="spin cube" data-s="${p.s}" data-z="${p.z}"></div></div>`;
+    const vis=imgs.length
+      ?`<img class="pthumb" src="${esc(imgs[0])}" alt="${esc(p.n)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="tilt" style="display:none"><div class="spin cube" data-s="${p.s}" data-z="${p.z}"></div></div>`
+      :`<div class="tilt"><div class="spin cube" data-s="${p.s}" data-z="${p.z}"></div></div>`;
     return `<article class="row"><div class="shape" data-open="${esc(p.n)}">${vis}</div><div><h3>${esc(p.n)}</h3><div class="k">${esc(x.c||'')}</div><p>${esc(x.d||'')}</p><div class="sp"><span>${esc(x.a||'')}</span><span>${esc(x.b||'')}</span></div></div><div class="price">${onSale(p)?`<s class="u">${fmt(p.p)}</s>`:''}${fmt(eff(p))}${onSale(p)?`<span class="sl">${t('sale')} -${p.sale}%</span>`:''}<button class="btn p" data-open="${esc(p.n)}">${t('chooseOpts')}</button></div></article>`;
   }).join('');
   $$('#prods [data-s]').forEach(e=>build(e,e.dataset.s,+e.dataset.z));
@@ -462,20 +632,45 @@ function setLang(l,save){
   renderProducts();refreshMenu();renderChat();renderCart();if($('#gate').open)renderGate();
 }
 
-/* Pre-Order Product Preview & Color Selection Popup */
-let pvProd=null,pvSlide=0;
+/* Pre-Order Product Preview & Scrollable Photo Carousel */
+let pvProd=null,pvSlide=0,pvTotal=1;
+function updatePVControls(){
+  const track=$('#pvtrack'),w=track.clientWidth||1;
+  pvTotal=track.children.length||1;
+  pvSlide=Math.max(0,Math.min(pvTotal-1,Math.round(track.scrollLeft/w)));
+  $$('#pvthumbs .pvth').forEach((b,idx)=>b.setAttribute('aria-pressed',String(idx===pvSlide)));
+  $('#pvprev').hidden=pvTotal<=1||pvSlide<=0;
+  $('#pvnext').hidden=pvTotal<=1||pvSlide>=pvTotal-1;
+  $('#pvmeta').innerHTML=pvTotal>1?`<span>${t('swipeHint')}</span><span>${pvSlide+1} / ${pvTotal}</span>`:'';
+}
+function goPVSlide(idx,instant){
+  const track=$('#pvtrack');
+  pvTotal=track.children.length||1;
+  pvSlide=Math.max(0,Math.min(pvTotal-1,idx));
+  track.scrollTo({left:pvSlide*track.clientWidth,behavior:instant?'auto':'smooth'});
+  updatePVControls();
+}
 function renderPVMedia(){
   if(!pvProd)return;
   const imgs=pvProd.imgs||[];
-  const main=$('#pvmain'),thumbs=$('#pvthumbs');
-  if(!imgs.length||pvSlide>=imgs.length){
-    main.innerHTML=`<div class="tilt"><div class="spin cube" id="pv3d"></div></div>`;
-    build($('#pv3d'),pvProd.s,150);
-  }else{
-    main.innerHTML=`<img src="${esc(imgs[pvSlide])}" alt="${esc(pvProd.n)}">`;
-  }
-  if(!imgs.length){thumbs.innerHTML='';return}
-  thumbs.innerHTML=imgs.map((u,i)=>`<button class="pvth" data-sl="${i}" aria-pressed="${pvSlide===i}"><img src="${esc(u)}" alt=""></button>`).join('')+`<button class="pvth" data-sl="${imgs.length}" aria-pressed="${pvSlide===imgs.length}">3D</button>`;
+  const track=$('#pvtrack'),thumbs=$('#pvthumbs');
+  track.innerHTML=imgs.map((u,i)=>`<div class="pvslide" data-i="${i}"><img src="${esc(u)}" alt="${esc(pvProd.n)} photo ${i+1}"></div>`).join('')
+    +`<div class="pvslide" data-i="3d"><div class="tilt"><div class="spin cube" id="pv3d"></div></div></div>`;
+  build($('#pv3d'),pvProd.s,150);
+  thumbs.innerHTML=imgs.map((u,i)=>`<button class="pvth" type="button" data-i="${i}" aria-pressed="${i===0}"><img src="${esc(u)}" alt="Photo ${i+1}"></button>`).join('')
+    +`<button class="pvth" type="button" data-i="3d" aria-pressed="${imgs.length===0}">3D</button>`;
+  track.querySelectorAll('img').forEach(im=>{
+    im.onerror=()=>{
+      const sl=im.closest('.pvslide'),key=sl&&sl.dataset.i;
+      if(sl)sl.remove();
+      const th=key&&thumbs.querySelector(`.pvth[data-i="${key}"]`);
+      if(th)th.remove();
+      if(thumbs.children.length<=1)thumbs.innerHTML='';
+      updatePVControls();
+    };
+  });
+  if(thumbs.children.length<=1)thumbs.innerHTML='';
+  requestAnimationFrame(()=>goPVSlide(0,true));
 }
 function openProductModal(p){
   pvProd=p;pvSlide=0;
@@ -487,12 +682,24 @@ function openProductModal(p){
   $('#pvparts').innerHTML=partsHTML(p);
   $('#pvqty').value=1;
   $('#pvprice').textContent=fmt(eff(p));
-  renderPVMedia();
   $('#pview').showModal();
+  renderPVMedia();
 }
+$('#pvtrack').addEventListener('scroll',updatePVControls,{passive:true});
+$('#pvtrack').addEventListener('wheel',e=>{
+  if(pvTotal>1&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+    e.preventDefault();
+    goPVSlide(pvSlide+(e.deltaY>0?1:-1));
+  }
+},{passive:false});
+$('#pvprev').onclick=()=>goPVSlide(pvSlide-1);
+$('#pvnext').onclick=()=>goPVSlide(pvSlide+1);
 $('#pvx').onclick=$('#pvcancel').onclick=()=>$('#pview').close();
 $('#pvqty').oninput=()=>{if(pvProd)$('#pvprice').textContent=fmt(eff(pvProd)*Math.max(1,Math.min(99,+$('#pvqty').value||1)))};
-$('#pvthumbs').onclick=e=>{const b=e.target.closest('[data-sl]');if(b){pvSlide=+b.dataset.sl;renderPVMedia()}};
+$('#pvthumbs').onclick=e=>{
+  const b=e.target.closest('.pvth');
+  if(b)goPVSlide([...$('#pvthumbs').children].indexOf(b));
+};
 $('#pvparts').onclick=e=>{
   const sw=e.target.closest('[data-ci]');if(!sw||!pvProd)return;
   (SEL[pvProd.n]=SEL[pvProd.n]||{})[+sw.dataset.pi]=sw.dataset.ci;
@@ -797,7 +1004,7 @@ async function put(id,f,full){
     }else if(idx>=0){
       list[idx]={...list[idx],...f,upd:meta()};
     }
-    ls('hcat',JSON.stringify(list));
+    try{ls('hcat',JSON.stringify(list))}catch(e){amsg('Could not save locally.');return false}
     syncLocalCatalog();
     amsg('Saved.');
     return true;
@@ -812,8 +1019,8 @@ function renderAdmin(){
   if(!adm){if(!$('#ame'))box.innerHTML=LOGIN;return}
   const w=canW(),dis=w?'':' disabled';
   let h=`<div class="ah"><div><h1>Products</h1><span class="u">Hello boss — ${esc(adm.email)}${adm.phone&&adm.phone!=='owner'?', '+esc(adm.phone):''}</span></div><div class="btns"><button class="btn p" data-a="new"${dis}>Add product</button><button class="btn" data-a="exp">Export catalog for everyone</button><button class="btn" data-a="shop">View shop</button><button class="btn" data-a="out">Sign out</button></div></div>`;
-  if(!S.cat.length)h+=`<p class="u">The shop is showing the 4 starter products. Load them into the catalog to edit them.</p><button class="btn p" data-a="seed"${dis}>Load starter products</button>`;
-  h+=S.cat.slice().sort((a,b)=>(a.o||0)-(b.o||0)).map(p=>`<div class="ar" data-id="${esc(p.id)}"><div class="ai"><b>${esc(p.n)}</b><span class="u">${esc((p.x.en||{}).c||'')}${p.hide?', hidden from the shop':''}${(p.parts||[]).length?', '+p.parts.length+(p.parts.length===1?' part':' parts'):''}${(p.imgs||[]).length?', '+p.imgs.length+' photo(s)':''}</span><span class="u">${p.upd?'Last edit: '+esc(p.upd.by)+', '+new Date(p.upd.at).toLocaleDateString('en'):''}</span></div><label>Price (ILS)<input type="number" min="0" step="1" value="${p.p}" data-f="p"></label><label>Sale (%)<input type="number" min="0" max="95" step="1" value="${p.sale||0}" data-f="sale"></label><div class="ab"><button class="btn p" data-a="save"${dis}>Save</button><button class="btn" data-a="edit"${dis}>Edit</button><button class="btn" data-a="del"${dis}>${delArm===p.id?'Click again to delete':'Delete'}</button></div><span class="u">Customers see ${onSale(p)?sh(eff(p))+' (was '+sh(p.p)+(p.se?', until '+esc(p.se):'')+')':sh(p.p)}</span></div>`).join('');
+  if(!S.cat.length)h+=`<p class="u">The shop is showing your ${DEF.length} built-in products. Load them into the editor below to customize prices, filenames, or add new products.</p><button class="btn p" data-a="seed"${dis}>Load products into editor</button>`;
+  h+=S.cat.slice().sort((a,b)=>(a.o||0)-(b.o||0)).map(p=>`<div class="ar" data-id="${esc(p.id)}"><div class="ai"><b>${esc(p.n)}</b><span class="u">${esc((p.x.en||{}).c||'')}${p.hide?', hidden from the shop':''}${(p.parts||[]).length?', '+p.parts.length+(p.parts.length===1?' part':' parts'):''}${(p.imgs||[]).length?', photo: '+esc(p.imgs[0]):''}</span><span class="u">${p.upd?'Last edit: '+esc(p.upd.by)+', '+new Date(p.upd.at).toLocaleDateString('en'):''}</span></div><label>Price (ILS)<input type="number" min="0" step="1" value="${p.p}" data-f="p"></label><label>Sale (%)<input type="number" min="0" max="95" step="1" value="${p.sale||0}" data-f="sale"></label><div class="ab"><button class="btn p" data-a="save"${dis}>Save</button><button class="btn" data-a="edit"${dis}>Edit</button><button class="btn" data-a="del"${dis}>${delArm===p.id?'Click again to delete':'Delete'}</button></div><span class="u">Customers see ${onSale(p)?sh(eff(p))+' (was '+sh(p.p)+(p.se?', until '+esc(p.se):'')+')':sh(p.p)}</span></div>`).join('');
   box.innerHTML=h;
 }
 async function admLogin(){
@@ -833,7 +1040,7 @@ $('#admb').onclick=async e=>{
   if(a==='shop'){location.hash='top';return}
   if(a==='exp'){
     const code='const DEF='+JSON.stringify(P)+';';
-    try{await navigator.clipboard.writeText(code);amsg('Copied! Paste over const DEF=[...] in index.html so your friend sees all updates.')}catch(err){amsg('Copy failed—open console to copy.');console.log(code)}
+    try{await navigator.clipboard.writeText(code);amsg('Copied! Paste over const DEF=[...] in index.html and push to GitHub so everyone sees all updates.')}catch(err){amsg('Copy failed—open console to copy.');console.log(code)}
     return;
   }
   if(a==='new')return openEd(null);
@@ -868,7 +1075,7 @@ function openEd(p){
   ed={id:p?p.id:'',x:JSON.parse(JSON.stringify(p?p.x:{en:{},he:{},ar:{}})),parts:JSON.parse(JSON.stringify(p&&p.parts||[]))};edl='en';
   $('#aet').textContent=p?'Edit product':'Add product';
   $('#enm').value=p?p.n:'';$('#esh').value=p?p.s:'cube';$('#epr').value=p?p.p:'';$('#esl').value=p?(p.sale||0):0;$('#ese').value=p?(p.se||''):'';$('#ehd').checked=!!(p&&p.hide);
-  $('#eimgs').value=(p&&p.imgs||[]).join('\n');
+  $('#eimgs').value=p&&p.imgs?p.imgs.join('\n'):'';
   $('#emsg').textContent='';loadLang();renderParts();$('#aed').showModal();
 }
 async function saveEd(){
