@@ -338,8 +338,7 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
   <h2 style="font-size:22px" data-i="coH"></h2>
   <label for="cd" data-i="coD"></label><textarea id="cd" rows="3"></textarea>
   <div class="row2"><div><label for="cm" data-i="coM"></label><select id="cm"><option>PLA</option><option>PETG</option><option>TPU</option><option>Resin</option></select></div><div><label for="cz" data-i="coS"></label><input id="cz"></div></div>
-  <div class="row2"><div><label for="cq" data-i="coQ"></label><input id="cq" type="number" min="1" value="1"></div><div><label for="cc" data-i="em"></label><input id="cc" type="email"></div></div>
-  <label for="cph" data-i="ph"></label><input id="cph" type="tel">
+  <div class="row2"><div><label for="cq" data-i="coQ"></label><input id="cq" type="number" min="1" value="1"></div><div><label for="cph" data-i="ph"></label><input id="cph" type="tel" placeholder="050-0000000"></div></div>
   <p id="cmsg" role="status" style="min-height:1.6em;color:var(--mute)"></p>
   <div class="btns"><button class="btn p" id="cgo" data-i="coGo"></button><button class="btn" id="cx" data-i="coX"></button></div>
 </dialog>
@@ -353,38 +352,38 @@ body.isadm>.wrap,body.isadm .fab,body.isadm .chat,body.isadm .cartp{display:none
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-en:{prod:'Products',menu:'Menu',lang:'Language',co:'Custom order',chat:'Chat with the seller',ai:'Ask the AI for help',inbox:'Seller inbox',polL:'Store policy',out:'Sign out',asB:'Preview as customer',asS:'Back to seller view',signedAs:'Signed in as ',bossHi:'Hello boss',cls:'Close',
+en:{prod:'Products',menu:'Menu',lang:'Language',co:'Custom order',chat:'Chat with the seller',ai:'Ask the AI for help',inbox:'Seller inbox',polL:'Store policy',out:'Sign out',asB:'Preview as customer',asS:'Back to seller view',signedAs:'Signed in: ',bossHi:'Hello boss',cls:'Close',
 h1:'Useful things, printed in 3D.',lead:'Hanna Industries makes 3D-printed products for your home and desk. Pick something from the shop or order your own design, printed to order.',
 see:'See products',turn:'Move your pointer over the model to turn it.',h2:'Printed to order.',sub:'Every piece is printed after you order, usually within 3 to 5 business days. Questions and orders go straight to the seller.',order:'Order',chooseOpts:'Select options',swipeHint:'Scroll or swipe to view photos',add:'Add to cart',cart:'Cart',cartE:'Your cart is empty.',tot:'Total',chk:'Send order to the seller',sent:'Order sent! We will contact you soon.',rm:'Remove',sale:'Sale',pickC:'Choose a colour',specialLbl:'special',
 tabS:'Seller',tabA:'AI help',tabI:'Inbox',msgPh:'Write a message',aiPh:'Ask about products, prices, orders',send:'Send',
-chatHi:'Hi! Send a message here and it goes straight to the seller along with your contact info. We will reply via WhatsApp, phone, or email.',saved:'Sent directly to the seller.',none:'No local messages yet. Customer messages sent from this device appear here.',back:'Back',you:'You',seller:'Seller',buyer:'Customer',
+chatHi:'Hi! Send a message here and it goes straight to the seller along with your phone number. We will reply via WhatsApp or phone.',saved:'Sent directly to the seller.',none:'No local messages yet. Customer messages sent from this device appear here.',back:'Back',you:'You',seller:'Seller',buyer:'Customer',
 aiHi:'Hi, I can answer questions about our products, prices and orders. What do you need?',aiFb:'The AI assistant is not available right now, so here is our catalog:',aiFb2:'To order, add a product to your cart, or open Menu and choose Custom order.',err:'Could not send. Try again.',
-coH:'Custom order',coD:'What should we print?',coM:'Material',coS:'Approx. size (cm)',coQ:'Quantity',coC:'Email or phone',coGo:'Send request',coX:'Cancel',coOk:'Custom order sent! We will contact you soon.',coErr:'Describe the item and add both a valid email and phone number.',ordMsg:'I would like to order: ',
+coH:'Custom order',coD:'What should we print?',coM:'Material',coS:'Approx. size (cm)',coQ:'Quantity',coC:'Phone number',coGo:'Send request',coX:'Cancel',coOk:'Custom order sent! We will contact you soon.',coErr:'Describe the item and enter a valid phone number.',ordMsg:'I would like to order: ',
 polH:'Store policy',polBtn:'I accept the policy',authH:'Welcome',aIn:'Sign in',aNew:'Create account',em:'Email',ph:'Phone number',pw:'Password',
-eMail:'Enter a valid email address.',ePh:'Enter a valid phone number (at least 7 digits).',ePw:'The password needs at least 6 characters.',eNo:'No account with this email. Create one first.',eBad:'Wrong password.',eBossPw:'Enter the owner password.',eDup:'An account with this email already exists on this device. Sign in instead.',aNote:'Your account is saved on this device. Your password is never stored as readable text.',
-pol:[['Orders','All products are printed to order. Printing takes 3 to 5 business days, plus shipping. For a custom order the seller confirms the price and date before you pay.'],['Returns','If a product arrives damaged or differs from your order, tell us within 14 days and we will reprint or refund it. Custom orders can’t be returned unless they are defective.'],['Prices and payment','Prices are in Israeli shekels (₪). Payment is arranged with the seller in the chat.'],['Privacy','We keep your email, chat messages and orders to serve you, and we don’t sell them. Your language, sign-in and AI chat are saved in this browser.']],
+eMail:'Enter a valid email address.',ePh:'Enter a valid phone number (at least 7 digits).',ePw:'The password needs at least 6 characters.',eNo:'No account with this phone number. Create one first.',eBad:'Wrong password.',eBossPw:'Enter the owner password.',eDup:'An account with this phone number already exists on this device. Sign in instead.',aNote:'Your account is saved on this device. Your password is never stored as readable text.',
+pol:[['Orders','All products are printed to order. Printing takes 3 to 5 business days, plus shipping. For a custom order the seller confirms the price and date before you pay.'],['Returns','If a product arrives damaged or differs from your order, tell us within 14 days and we will reprint or refund it. Custom orders can’t be returned unless they are defective.'],['Prices and payment','Prices are in Israeli shekels (₪). Payment is arranged with the seller in the chat.'],['Privacy','We keep your phone number, chat messages and orders to serve you, and we don’t sell them. Your language, sign-in and AI chat are saved in this browser.']],
 pr:[]},
-he:{prod:'מוצרים',menu:'תפריט',lang:'שפה',co:'הזמנה מותאמת אישית',chat:'צ׳אט עם המוכר',ai:'עזרה מה־AI',inbox:'תיבת המוכר',polL:'מדיניות החנות',out:'התנתקות',asB:'תצוגה כלקוח',asS:'חזרה לתצוגת מוכר',signedAs:'מחובר כ־',bossHi:'Hello boss',cls:'סגירה',
+he:{prod:'מוצרים',menu:'תפריט',lang:'שפה',co:'הזמנה מותאמת אישית',chat:'צ׳אט עם המוכר',ai:'עזרה מה־AI',inbox:'תיבת המוכר',polL:'מדיניות החנות',out:'התנתקות',asB:'תצוגה כלקוח',asS:'חזרה לתצוגת מוכר',signedAs:'מחובר: ',bossHi:'Hello boss',cls:'סגירה',
 h1:'חפצים שימושיים, מודפסים בתלת־ממד.',lead:'Hanna Industries מייצרת מוצרים מודפסים בתלת־ממד לבית ולשולחן. בחרו מהחנות או הזמינו עיצוב משלכם, מודפס לפי הזמנה.',
 see:'לצפייה במוצרים',turn:'הזיזו את העכבר מעל הדגם כדי לסובב אותו.',h2:'מודפס לפי הזמנה.',sub:'כל פריט מודפס אחרי ההזמנה, בדרך כלל תוך 3 עד 5 ימי עסקים. הזמנות ושאלות מגיעות ישירות למוכר.',order:'הזמנה',chooseOpts:'בחירת צבעים ותמונות',swipeHint:'גללו או החליקו לצפייה בתמונות',add:'הוספה לעגלה',cart:'עגלה',cartE:'העגלה ריקה.',tot:'סה״כ',chk:'שליחת ההזמנה למוכר',sent:'ההזמנה נשלחה! ניצור איתך קשר בקרוב.',rm:'הסרה',sale:'מבצע',pickC:'בחרו צבע',specialLbl:'צבע מיוחד',
 tabS:'מוכר',tabA:'עזרת AI',tabI:'הודעות',msgPh:'כתבו הודעה',aiPh:'שאלו על מוצרים, מחירים והזמנות',send:'שליחה',
-chatHi:'שלום! כתבו כאן הודעה והיא תישלח ישירות למוכר יחד עם פרטי הקשר שלכם. נחזור אליכם בוואטסאפ, בטלפון או באימייל.',saved:'נשלח ישירות למוכר.',none:'אין הודעות מקומיות עדיין.',back:'חזרה',you:'אני',seller:'מוכר',buyer:'לקוח',
+chatHi:'שלום! כתבו כאן הודעה והיא תישלח ישירות למוכר יחד עם מספר הטלפון שלכם. נחזור אליכם בוואטסאפ או בטלפון.',saved:'נשלח ישירות למוכר.',none:'אין הודעות מקומיות עדיין.',back:'חזרה',you:'אני',seller:'מוכר',buyer:'לקוח',
 aiHi:'שלום, אפשר לשאול אותי על המוצרים, המחירים וההזמנות. במה אפשר לעזור?',aiFb:'עוזר ה־AI לא זמין כרגע, אז הנה הקטלוג שלנו:',aiFb2:'כדי להזמין הוסיפו מוצר לעגלה, או פתחו תפריט ובחרו ״הזמנה מותאמת אישית״.',err:'השליחה נכשלה. נסו שוב.',
-coH:'הזמנה מותאמת אישית',coD:'מה להדפיס עבורכם?',coM:'חומר',coS:'גודל משוער (ס״מ)',coQ:'כמות',coC:'אימייל או טלפון',coGo:'שליחת בקשה',coX:'ביטול',coOk:'הבקשה נשלחה! ניצור איתך קשר בקרוב.',coErr:'תארו את הפריט והוסיפו אימייל תקין ומספר טלפון.',ordMsg:'אני רוצה להזמין: ',
+coH:'הזמנה מותאמת אישית',coD:'מה להדפיס עבורכם?',coM:'חומר',coS:'גודל משוער (ס״מ)',coQ:'כמות',coC:'מספר טלפון',coGo:'שליחת בקשה',coX:'ביטול',coOk:'הבקשה נשלחה! ניצור איתך קשר בקרוב.',coErr:'תארו את הפריט והזינו מספר טלפון תקין.',ordMsg:'אני רוצה להזמין: ',
 polH:'מדיניות החנות',polBtn:'אני מאשר/ת את המדיניות',authH:'ברוכים הבאים',aIn:'כניסה',aNew:'יצירת חשבון',em:'אימייל',ph:'מספר טלפון',pw:'סיסמה',
-eMail:'הזינו כתובת אימייל תקינה.',ePh:'הזינו מספר טלפון תקין (לפחות 7 ספרות).',ePw:'הסיסמה צריכה להכיל לפחות 6 תווים.',eNo:'אין חשבון עם האימייל הזה. צרו חשבון קודם.',eBad:'הסיסמה שגויה.',eBossPw:'הזינו את סיסמת הבעלים.',eDup:'כבר קיים חשבון עם האימייל הזה במכשיר הזה. היכנסו אליו.',aNote:'החשבון נשמר במכשיר הזה. הסיסמה לא נשמרת כטקסט קריא.',
-pol:[['הזמנות','כל המוצרים מודפסים לפי הזמנה. ההדפסה אורכת 3 עד 5 ימי עסקים, ומשלוח נוסף על כך. בהזמנה מותאמת אישית המוכר יאשר מחיר ומועד לפני התשלום.'],['החזרות','אם מוצר הגיע פגום או שונה מההזמנה, עדכנו אותנו תוך 14 ימים ונדפיס מחדש או נחזיר כסף. הזמנות מותאמות אישית אינן ניתנות להחזרה אלא אם יש בהן פגם.'],['מחירים ותשלום','המחירים בשקלים חדשים (₪). התשלום מתואם עם המוכר בצ׳אט.'],['פרטיות','אנחנו שומרים את האימייל, הודעות הצ׳אט וההזמנות שלכם כדי לשרת אתכם, ולא מוכרים אותם. השפה, ההתחברות ושיחת ה־AI נשמרות בדפדפן הזה.']],
+eMail:'הזינו כתובת אימייל תקינה.',ePh:'הזינו מספר טלפון תקין (לפחות 7 ספרות).',ePw:'הסיסמה צריכה להכיל לפחות 6 תווים.',eNo:'אין חשבון עם מספר הטלפון הזה. צרו חשבון קודם.',eBad:'הסיסמה שגויה.',eBossPw:'הזינו את סיסמת הבעלים.',eDup:'כבר קיים חשבון עם מספר הטלפון הזה במכשיר הזה. היכנסו אליו.',aNote:'החשבון נשמר במכשיר הזה. הסיסמה לא נשמרת כטקסט קריא.',
+pol:[['הזמנות','כל המוצרים מודפסים לפי הזמנה. ההדפסה אורכת 3 עד 5 ימי עסקים, ומשלוח נוסף על כך. בהזמנה מותאמת אישית המוכר יאשר מחיר ומועד לפני התשלום.'],['החזרות','אם מוצר הגיע פגום או שונה מההזמנה, עדכנו אותנו תוך 14 ימים ונדפיס מחדש או נחזיר כסף. הזמנות מותאמות אישית אינן ניתנות להחזרה אלא אם יש בהן פגם.'],['מחירים ותשלום','המחירים בשקלים חדשים (₪). התשלום מתואם עם המוכר בצ׳אט.'],['פרטיות','אנחנו שומרים את מספר הטלפון, הודעות הצ׳אט וההזמנות שלכם כדי לשרת אתכם, ולא מוכרים אותם. השפה, ההתחברות ושיחת ה־AI נשמרות בדפדפן הזה.']],
 pr:[]},
-ar:{prod:'المنتجات',menu:'القائمة',lang:'اللغة',co:'طلب مخصّص',chat:'محادثة مع البائع',ai:'اسأل الذكاء الاصطناعي',inbox:'صندوق البائع',polL:'سياسة المتجر',out:'تسجيل الخروج',asB:'المعاينة كعميل',asS:'العودة إلى عرض البائع',signedAs:'مسجّل الدخول باسم ',bossHi:'Hello boss',cls:'إغلاق',
+ar:{prod:'المنتجات',menu:'القائمة',lang:'اللغة',co:'طلب مخصّص',chat:'محادثة مع البائع',ai:'اسأل الذكاء الاصطناعي',inbox:'صندوق البائع',polL:'سياسة المتجر',out:'تسجيل الخروج',asB:'المعاينة كعميل',asS:'العودة إلى عرض البائع',signedAs:'مسجّل الدخول: ',bossHi:'Hello boss',cls:'إغلاق',
 h1:'أشياء مفيدة، مطبوعة بثلاثة أبعاد.',lead:'تصنع Hanna Industries منتجات مطبوعة ثلاثية الأبعاد للمنزل والمكتب. اختر من المتجر أو اطلب تصميمك الخاص، يُطبع عند الطلب.',
 see:'تصفّح المنتجات',turn:'حرّك المؤشر فوق النموذج لتدويره.',h2:'يُطبع عند الطلب.',sub:'تُطبع كل قطعة بعد الطلب، عادةً خلال 3 إلى 5 أيام عمل. الطلبات والأسئلة تصل مباشرة إلى البائع.',order:'طلب',chooseOpts:'اختر الألوان والصور',swipeHint:'مرّر لمشاهدة الصور',add:'أضف إلى السلة',cart:'السلة',cartE:'السلة فارغة.',tot:'الإجمالي',chk:'إرسال الطلب إلى البائع',sent:'تم إرسال الطلب! سنتواصل معك قريبًا.',rm:'إزالة',sale:'تخفيض',pickC:'اختر لونًا',specialLbl:'لون خاص',
 tabS:'البائع',tabA:'مساعدة الذكاء',tabI:'الرسائل',msgPh:'اكتب رسالة',aiPh:'اسأل عن المنتجات والأسعار والطلبات',send:'إرسال',
-chatHi:'مرحبًا! اكتب رسالتك هنا وستصل مباشرة إلى البائع مع معلومات التواصل الخاصة بك. سنرد عليك عبر واتساب أو الهاتف أو البريد الإلكتروني.',saved:'تُرسل مباشرة إلى البائع.',none:'لا توجد رسائل محلية بعد.',back:'رجوع',you:'أنا',seller:'البائع',buyer:'عميل',
+chatHi:'مرحبًا! اكتب رسالتك هنا وستصل مباشرة إلى البائع مع رقم هاتفك. سنرد عليك عبر واتساب أو الهاتف.',saved:'تُرسل مباشرة إلى البائع.',none:'لا توجد رسائل محلية بعد.',back:'رجوع',you:'أنا',seller:'البائع',buyer:'عميل',
 aiHi:'مرحبًا، يمكنني الإجابة عن المنتجات والأسعار والطلبات. بماذا أساعدك؟',aiFb:'مساعد الذكاء الاصطناعي غير متاح الآن، وهذا كتالوجنا:',aiFb2:'للطلب أضف منتجًا إلى السلة، أو افتح القائمة واختر «طلب مخصّص».',err:'تعذّر الإرسال. حاول مجددًا.',
-coH:'طلب مخصّص',coD:'ماذا نطبع لك؟',coM:'المادة',coS:'الحجم التقريبي (سم)',coQ:'الكمية',coC:'البريد أو الهاتف',coGo:'إرسال الطلب',coX:'إلغاء',coOk:'تم إرسال الطلب! سنتواصل معك قريبًا.',coErr:'صف القطعة وأضف بريدًا إلكترونيًا صحيحًا ورقم هاتف.',ordMsg:'أودّ طلب: ',
+coH:'طلب مخصّص',coD:'ماذا نطبع لك؟',coM:'المادة',coS:'الحجم التقريبي (سم)',coQ:'الكمية',coC:'رقم الهاتف',coGo:'إرسال الطلب',coX:'إلغاء',coOk:'تم إرسال الطلب! سنتواصل معك قريبًا.',coErr:'صف القطعة وأدخل رقم هاتف صحيحًا.',ordMsg:'أودّ طلب: ',
 polH:'سياسة المتجر',polBtn:'أوافق على السياسة',authH:'أهلًا بك',aIn:'تسجيل الدخول',aNew:'إنشاء حساب',em:'البريد الإلكتروني',ph:'رقم الهاتف',pw:'كلمة المرور',
-eMail:'أدخل بريدًا إلكترونيًا صحيحًا.',ePh:'أدخل رقم هاتف صحيحًا (7 أرقام على الأقل).',ePw:'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.',eNo:'لا يوجد حساب بهذا البريد. أنشئ حسابًا أولًا.',eBad:'كلمة المرور غير صحيحة.',eBossPw:'أدخل كلمة مرور المالك.',eDup:'يوجد حساب بهذا البريد على هذا الجهاز. سجّل الدخول.',aNote:'يُحفظ الحساب على هذا الجهاز. لا تُحفظ كلمة المرور كنص مقروء.',
-pol:[['الطلبات','تُطبع جميع المنتجات عند الطلب. تستغرق الطباعة من 3 إلى 5 أيام عمل، والشحن إضافي. في الطلب المخصّص يؤكد البائع السعر والموعد قبل الدفع.'],['الإرجاع','إذا وصل المنتج تالفًا أو مختلفًا عن طلبك، أبلغنا خلال 14 يومًا ونعيد الطباعة أو نرد المبلغ. لا تُرجع الطلبات المخصّصة إلا إذا كان فيها عيب.'],['الأسعار والدفع','الأسعار بالشيكل الجديد (₪). يُنسَّق الدفع مع البائع في المحادثة.'],['الخصوصية','نحتفظ ببريدك الإلكتروني ورسائل المحادثة وطلباتك لخدمتك، ولا نبيعها. تُحفظ اللغة وتسجيل الدخول ومحادثة الذكاء الاصطناعي في هذا المتصفح.']],
+eMail:'أدخل بريدًا إلكترونيًا صحيحًا.',ePh:'أدخل رقم هاتف صحيحًا (7 أرقام على الأقل).',ePw:'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.',eNo:'لا يوجد حساب برقم الهاتف هذا. أنشئ حسابًا أولًا.',eBad:'كلمة المرور غير صحيحة.',eBossPw:'أدخل كلمة مرور المالك.',eDup:'يوجد حساب برقم الهاتف هذا على هذا الجهاز. سجّل الدخول.',aNote:'يُحفظ الحساب على هذا الجهاز. لا تُحفظ كلمة المرور كنص مقروء.',
+pol:[['الطلبات','تُطبع جميع المنتجات عند الطلب. تستغرق الطباعة من 3 إلى 5 أيام عمل، والشحن إضافي. في الطلب المخصّص يؤكد البائع السعر والموعد قبل الدفع.'],['الإرجاع','إذا وصل المنتج تالفًا أو مختلفًا عن طلبك، أبلغنا خلال 14 يومًا ونعيد الطباعة أو نرد المبلغ. لا تُرجع الطلبات المخصّصة إلا إذا كان فيها عيب.'],['الأسعار والدفع','الأسعار بالشيكل الجديد (₪). يُنسَّق الدفع مع البائع في المحادثة.'],['الخصوصية','نحتفظ برقم هاتفك ورسائل المحادثة وطلباتك لخدمتك، ولا نبيعها. تُحفظ اللغة وتسجيل الدخول ومحادثة الذكاء الاصطناعي في هذا المتصفح.']],
 pr:[]}
 };
 
@@ -554,6 +553,7 @@ const t=k=>T[lang][k]??T.en[k];
 const fmt=n=>new Intl.NumberFormat(lang==='ar'?'ar-u-nu-latn':lang,{style:'currency',currency:'ILS',maximumFractionDigits:0}).format(n);
 const S={db:null,user:null,sample:null,uid:null,owner:false,can:false,asBuyer:false,tab:'s',msgs:[],threads:[],thread:null,names:{},err:'',un:null,unL:null,email:'',phone:'',step:'',mode:'new'};
 const isBossEmail=em=>OWNERS.includes((em||'').trim().toLowerCase());
+const normPh=p=>String(p||'').replace(/\D/g,'');
 const isSeller=()=>S.owner&&!S.asBuyer;
 const canChat=()=>!!(S.db&&S.uid&&S.can);
 let A=[];try{A=JSON.parse(localStorage.getItem('hai')||'[]')}catch(e){}
@@ -591,12 +591,13 @@ function renderProducts(){
   $$('#prods [data-s]').forEach(e=>build(e,e.dataset.s,+e.dataset.z));
 }
 function refreshMenu(){
-  if(S.email){
-    $('#who').textContent=(isBossEmail(S.email)?t('bossHi')+' — ':'')+t('signedAs')+S.email+(S.phone?' ('+S.phone+')':'');
+  const idLabel=S.phone||S.email;
+  if(idLabel){
+    $('#who').textContent=(S.owner?t('bossHi')+' — ':'')+t('signedAs')+idLabel;
   }else{
     $('#who').textContent=S.owner?t('bossHi'):'';
   }
-  $('#mout').hidden=!S.email;$('#mview').hidden=!S.owner;$('#mview').textContent=t(S.asBuyer?'asS':'asB');
+  $('#mout').hidden=!(S.phone||S.email||S.owner);$('#mview').hidden=!S.owner;$('#mview').textContent=t(S.asBuyer?'asS':'asB');
   $('#mchat').textContent=t(isSeller()?'inbox':'chat');
 }
 function setLang(l,save){
@@ -699,7 +700,7 @@ $('#pvadd').onclick=()=>{
   openCart();
 };
 
-/* welcome gate: language, policy, sign in */
+/* welcome gate: language, policy, sign in (phone number + password only) */
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
 const unhex=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
 async function hash(pw,salt){
@@ -708,19 +709,24 @@ async function hash(pw,salt){
 }
 const accts=()=>{try{return JSON.parse(ls('ha')||'{}')}catch(e){return{}}};
 {
-  const e=ls('hs');
-  if(e){
-    if(isBossEmail(e)){
-      S.email=e;S.owner=true;S.phone=(accts()[e]||{}).ph||ls('hph')||'';
-    }else if(accts()[e]){
-      S.email=e;S.phone=accts()[e].ph||ls('hph')||'';
+  const s=ls('hs');
+  if(s){
+    if(isBossEmail(s)){
+      S.email=s;S.owner=true;S.phone=(accts()[s]||{}).ph||ls('hph')||'';
+    }else{
+      const dig=normPh(s);
+      if(accts()[dig]){
+        S.phone=accts()[dig].ph||s;
+      }else if(accts()[s]){
+        S.email=s;S.phone=accts()[s].ph||ls('hph')||'';
+      }
     }
   }
 }
 S.mode=Object.keys(accts()).length?'in':'new';
 function gate(){
   const g=$('#gate');if(isAdm()){if(g.open&&S.step!=='v')g.close();return}
-  const st=!langSet?'l':ls('hp')!=='1'?'p':!(S.email||S.owner)?'a':'';
+  const st=!langSet?'l':ls('hp')!=='1'?'p':!(S.phone||S.email||S.owner)?'a':'';
   if(!st){if(g.open)g.close();return}
   S.step=st;renderGate();if(!g.open)g.showModal();
 }
@@ -730,23 +736,19 @@ function renderGate(){
   if(s==='l')h='<h2>Choose your language<br>בחרו שפה<br>اختر لغتك</h2>'+[['en','English'],['he','עברית'],['ar','العربية']].map(x=>`<button class="btn lb${x[0]===lang?' p':''}" data-gl="${x[0]}">${x[1]}</button>`).join('');
   else if(s==='p'||s==='v')h=`<h2>${t('polH')}</h2><div class="pol">${t('pol').map(x=>`<h3>${x[0]}</h3><p>${x[1]}</p>`).join('')}</div>`+(s==='p'?`<button class="btn p lb" data-acc>${t('polBtn')}</button>`:`<button class="btn lb" data-cl>${t('cls')}</button>`);
   else{
-    const em=($('#ae')||{}).value||'';
     const ph=($('#aph_g')||{}).value||S.phone||'';
-    h=`<h2>${t('authH')}</h2><div class="lg">${['in','new'].map(m=>`<button data-am="${m}" aria-pressed="${S.mode===m}">${t(m==='in'?'aIn':'aNew')}</button>`).join('')}</div><label for="ae">${t('em')}</label><input id="ae" type="email" autocomplete="email" value="${esc(em)}"><label for="aph_g">${t('ph')}</label><input id="aph_g" type="tel" autocomplete="tel" placeholder="050-0000000" value="${esc(ph)}"><label for="ap">${t('pw')}</label><input id="ap" type="password" autocomplete="${S.mode==='in'?'current-password':'new-password'}"><p id="aerr" role="alert" style="color:var(--hot);min-height:1.6em;margin:8px 0 0"></p><div id="bossok"></div><button class="btn p lb" data-go>${t(S.mode==='in'?'aIn':'aNew')}</button><p class="note">${t('aNote')}</p>`;
+    h=`<h2>${t('authH')}</h2><div class="lg">${['in','new'].map(m=>`<button data-am="${m}" aria-pressed="${S.mode===m}">${t(m==='in'?'aIn':'aNew')}</button>`).join('')}</div><label for="aph_g">${t('ph')}</label><input id="aph_g" type="tel" autocomplete="tel" placeholder="050-0000000" value="${esc(ph)}"><label for="ap">${t('pw')}</label><input id="ap" type="password" autocomplete="${S.mode==='in'?'current-password':'new-password'}"><p id="aerr" role="alert" style="color:var(--hot);min-height:1.6em;margin:8px 0 0"></p><div id="bossok"></div><button class="btn p lb" data-go>${t(S.mode==='in'?'aIn':'aNew')}</button><p class="note">${t('aNote')}</p>`;
   }
   $('#gb').innerHTML=h;
 }
 async function auth(){
-  const em=$('#ae').value.trim().toLowerCase(),ph=$('#aph_g').value.trim(),pw=$('#ap').value,er=$('#aerr'),acc=accts();
+  const raw=$('#aph_g').value.trim(),pw=$('#ap').value,er=$('#aerr'),acc=accts();
   er.textContent='';
-  if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent=t('eMail');return}
-  if(isBossEmail(em)){
+  if(isBossEmail(raw)){
+    const em=raw.toLowerCase();
     if(!pw){er.textContent=t('eBossPw');$('#ap').focus();return}
     if(pw!==ADM_CODE){er.textContent=t('eBad');return}
-    if(ph.replace(/\D/g,'').length>=7){
-      acc[em]=acc[em]||{};acc[em].ph=ph;ls('ha',JSON.stringify(acc));ls('hph',ph);
-    }
-    S.email=em;S.phone=(acc[em]&&acc[em].ph)||ph||'';S.owner=true;
+    S.email=em;S.phone=(acc[em]&&acc[em].ph)||ls('hph')||'';S.owner=true;
     ls('hs',em);
     adm={email:em,phone:S.phone||'owner'};
     try{sessionStorage.setItem('hadm',JSON.stringify(adm))}catch(e){}
@@ -755,18 +757,21 @@ async function auth(){
     setTimeout(()=>gate(),1100);
     return;
   }
-  if(S.mode==='new'&&ph.replace(/\D/g,'').length<7){er.textContent=t('ePh');return}
+  const dig=normPh(raw);
+  if(dig.length<7){er.textContent=t('ePh');return}
   if(pw.length<6){er.textContent=t('ePw');return}
   try{
     if(S.mode==='new'){
-      if(acc[em]){er.textContent=t('eDup');return}
-      const salt=crypto.getRandomValues(new Uint8Array(16));acc[em]={s:hex(salt),h:await hash(pw,salt),ph};ls('ha',JSON.stringify(acc));
+      if(acc[dig]){er.textContent=t('eDup');return}
+      const salt=crypto.getRandomValues(new Uint8Array(16));
+      acc[dig]={s:hex(salt),h:await hash(pw,salt),ph:raw};
+      ls('ha',JSON.stringify(acc));
     }else{
-      if(!acc[em]){er.textContent=t('eNo');return}
-      if(await hash(pw,unhex(acc[em].s))!==acc[em].h){er.textContent=t('eBad');return}
-      if(ph.replace(/\D/g,'').length>=7){acc[em].ph=ph;ls('ha',JSON.stringify(acc))}
+      if(!acc[dig]){er.textContent=t('eNo');return}
+      if(await hash(pw,unhex(acc[dig].s))!==acc[dig].h){er.textContent=t('eBad');return}
+      acc[dig].ph=raw;ls('ha',JSON.stringify(acc));
     }
-    S.email=em;S.phone=acc[em].ph||ph||'';ls('hs',em);if(S.phone)ls('hph',S.phone);refreshMenu();gate();
+    S.phone=raw;S.email='';ls('hs',dig);ls('hph',raw);refreshMenu();gate();
   }catch(e){er.textContent=t('err')}
 }
 $('#gb').onclick=e=>{
@@ -805,10 +810,10 @@ function renderChat(){
   if(ai)h=bub('them',t('aiHi'))+A.map(m=>bub(m.role==='user'?'me':'them',m.content||'…')).join('');
   else if(canChat()){
     if(isSeller()&&!S.thread){
-      h=S.threads.length?S.threads.map(x=>`<button class="th" data-th="${esc(x.id)}"><b>${esc(x.email||S.names[x.id]||t('buyer'))}</b><small>${esc(x.last||'')}</small></button>`).join(''):`<p>${esc(t('none'))}</p>`;note='';comp=false;
+      h=S.threads.length?S.threads.map(x=>`<button class="th" data-th="${esc(x.id)}"><b>${esc(x.phone||x.email||S.names[x.id]||t('buyer'))}</b><small>${esc(x.last||'')}</small></button>`).join(''):`<p>${esc(t('none'))}</p>`;note='';comp=false;
     }else h=(isSeller()?`<button class="th" data-th="">${esc(t('back'))}</button>`:'')+S.msgs.map(m=>{const me=m.from===(isSeller()?'seller':'buyer');return bub(me?'me':'them',m.text,me?t('you'):t(m.from==='seller'?'seller':'buyer'),m.at,m.kind)}).join('');
   }else if(isSeller()){
-    h=LM.length?LM.map(m=>bub(m.from==='seller'?'me':'them',m.text,m.from==='seller'?t('you'):(m.email||t('buyer')),m.at,m.kind)).join(''):`<p>${esc(t('none'))}</p>`;
+    h=LM.length?LM.map(m=>bub(m.from==='seller'?'me':'them',m.text,m.from==='seller'?t('you'):(m.phone||m.email||t('buyer')),m.at,m.kind)).join(''):`<p>${esc(t('none'))}</p>`;
   }else{
     h=bub('them',t('chatHi'))+LM.map(m=>{const me=m.from==='buyer';return bub(me?'me':'them',m.text,me?t('you'):t('seller'),m.at,m.kind)}).join('');
   }
@@ -838,7 +843,7 @@ async function send(text,kind){
     const id=isSeller()?S.thread:S.uid;if(!id)return false;
     await S.db.collection('chats/'+id+'/msgs').add({from,kind:kind||'text',text,at});
     const ref=S.db.doc('chats/'+id),last=text.slice(0,90);
-    if(isSeller())await ref.update({last,at,from});else await ref.set({uid:id,email:S.email||'',last,at,from});
+    if(isSeller())await ref.update({last,at,from});else await ref.set({uid:id,phone:S.phone||'',email:S.email||'',last,at,from});
     return true;
   }
   LM.push({from,kind:kind||'text',text,at,email:S.email||'',phone:S.phone||''});
@@ -846,8 +851,8 @@ async function send(text,kind){
   if(from==='buyer'&&kind!=='order'){
     const lines=[
       '**Message:** '+text,
-      S.email?'**Email:** '+S.email:'',
-      S.phone?'**Phone:** '+S.phone:''
+      S.phone?'**Phone:** '+S.phone:'',
+      S.email?'**Email:** '+S.email:''
     ].filter(Boolean);
     const ok=await sendDiscord('New Customer Chat Message',lines);
     if(!ok){S.err=t('err');renderChat();return false}
@@ -911,13 +916,14 @@ $('#cartx').onclick=()=>{$('#cartp').hidden=true};
 $('#cartl').onclick=e=>{const b=e.target.closest('[data-q]'),x=b&&C.find(c=>c.n===b.dataset.n&&(c.k||'')===(b.dataset.k||''));if(!x)return;if(b.dataset.q==='x')x.q=0;else x.q=Math.min(x.q+(+b.dataset.q),99);C=C.filter(c=>c.q>0);saveC();renderCart()};
 $('#cartgo').onclick=async()=>{
   const m=$('#cartmsg'),ph=$('#cartph').value.trim();
-  if(ph.replace(/\D/g,'').length<7){m.textContent=t('ePh');$('#cartph').focus();return}
+  if(normPh(ph).length<7){m.textContent=t('ePh');$('#cartph').focus();return}
   S.phone=ph;ls('hph',ph);
-  if(S.email){const acc=accts();if(acc[S.email]){acc[S.email].ph=ph;ls('ha',JSON.stringify(acc))}}
+  const dig=normPh(ph),acc=accts();
+  if(acc[dig]){acc[dig].ph=ph;ls('ha',JSON.stringify(acc))}
   C=C.filter(x=>pf(x.n)&&!pf(x.n).hide);if(!C.length)return;
   const items=C.map(x=>x.q+' × '+x.n+(x.k?' ['+ptxt(pf(x.n),x.k)+']':'')+' ('+fmt(eff(pf(x.n),x.k))+')');
-  const lines=[...items,'**Total:** '+fmt(sum()),S.email?'**Email:** '+S.email:'','**Phone:** '+ph].filter(Boolean);
-  const txt=[t('order'),...items,t('tot')+': '+fmt(sum()),S.email?t('em')+': '+S.email:'',t('ph')+': '+ph].filter(Boolean).join('\n');
+  const lines=[...items,'**Total:** '+fmt(sum()),'**Phone:** '+ph,S.email?'**Email:** '+S.email:''].filter(Boolean);
+  const txt=[t('order'),...items,t('tot')+': '+fmt(sum()),t('ph')+': '+ph,S.email?t('em')+': '+S.email:''].filter(Boolean).join('\n');
   const dcOk=await sendDiscord('New Store Order',lines);
   let dbOk=false;try{dbOk=await send(txt,'order')}catch(e){}
   if(!dcOk&&!dbOk){m.textContent=t('err');return}
@@ -930,15 +936,15 @@ $('#prods').onclick=e=>{
   const trg=e.target.closest('[data-open]');if(!trg)return;
   const p=P.find(x=>x.n===trg.dataset.open);if(p)openProductModal(p);
 };
-const openCO=()=>{menu(false);$('#cmsg').textContent='';if(!$('#cc').value&&S.email)$('#cc').value=S.email;if(!$('#cph').value&&S.phone)$('#cph').value=S.phone;$('#co').showModal()};
+const openCO=()=>{menu(false);$('#cmsg').textContent='';if(!$('#cph').value&&S.phone)$('#cph').value=S.phone;$('#co').showModal()};
 $('#mco').onclick=$('#hco').onclick=openCO;
 $('#cx').onclick=()=>$('#co').close();
 $('#cgo').onclick=async()=>{
-  const d=$('#cd').value.trim(),em=$('#cc').value.trim(),ph=$('#cph').value.trim(),m=$('#cmsg');
-  if(!d||!/^\S+@\S+\.\S+$/.test(em)||ph.replace(/\D/g,'').length<7){m.textContent=t('coErr');return}
+  const d=$('#cd').value.trim(),ph=$('#cph').value.trim(),m=$('#cmsg');
+  if(!d||normPh(ph).length<7){m.textContent=t('coErr');return}
   S.phone=ph;ls('hph',ph);
-  const lines=['**Request:** '+d,'**Material:** '+$('#cm').value,'**Size (cm):** '+($('#cz').value||'-'),'**Quantity:** '+$('#cq').value,'**Email:** '+em,'**Phone:** '+ph].filter(Boolean);
-  const txt=[t('coH'),d,t('coM')+': '+$('#cm').value,t('coS')+': '+($('#cz').value||'-'),t('coQ')+': '+$('#cq').value,t('em')+': '+em,t('ph')+': '+ph].join('\n');
+  const lines=['**Request:** '+d,'**Material:** '+$('#cm').value,'**Size (cm):** '+($('#cz').value||'-'),'**Quantity:** '+$('#cq').value,'**Phone:** '+ph,S.email?'**Email:** '+S.email:''].filter(Boolean);
+  const txt=[t('coH'),d,t('coM')+': '+$('#cm').value,t('coS')+': '+($('#cz').value||'-'),t('coQ')+': '+$('#cq').value,t('ph')+': '+ph].join('\n');
   const dcOk=await sendDiscord('New Custom 3D Print Order',lines);
   let dbOk=false;try{dbOk=await send(txt,'order')}catch(e){}
   if(!dcOk&&!dbOk){m.textContent=t('err');return}
@@ -1010,7 +1016,7 @@ async function admLogin(){
   const em=$('#ame').value.trim().toLowerCase(),ph=$('#aph').value.trim(),cd=$('#acd').value.trim(),er=$('#aer');
   if(Date.now()<lockUntil){er.textContent='Too many attempts. Wait a minute and try again.';return}
   if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Enter a valid email address.';return}
-  if(ph.replace(/\D/g,'').length<7){er.textContent='Enter a valid phone number.';return}
+  if(normPh(ph).length<7){er.textContent='Enter a valid phone number.';return}
   if(cd!==ADM_CODE){if(++fails>=5){lockUntil=Date.now()+60000;fails=0}er.textContent='Wrong access code.';return}
   fails=0;adm={email:em,phone:ph};S.owner=true;try{sessionStorage.setItem('hadm',JSON.stringify(adm))}catch(e){}
   refreshMenu();renderAdmin();
